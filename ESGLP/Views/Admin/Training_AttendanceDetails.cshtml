@@ -1,0 +1,268 @@
+﻿@model ESGLP.Models.TrainingAttendanceDetail
+@{
+    ViewBag.Title = "Training_AttendanceDetails";
+}
+
+<style>
+    body.training-bg {
+/*        background: url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+*/      background-size: cover;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    .training-bg-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+        backdrop-filter: blur(3px);
+        z-index: 0;
+    }
+
+    .Training-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        z-index: 1;
+        position: relative;
+    }
+
+    .Training-card {
+        background: rgba(255,255,255,0.85);
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.22), 0 1.5px 2.5px rgba(0,0,0,0.17);
+        padding: 32px 36px;
+        max-width: 553px;
+        width: 100%;
+        margin: auto;
+        transition: transform 0.2s cubic-bezier(.19,.95,.55,.93);
+        transform: scale(1.04);
+        position: relative;
+    }
+
+        .Training-card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+        }
+
+        .Training-card h3 {
+            font-weight: 700;
+            color: #242424;
+            font-size: 2rem;
+            margin-bottom: 1.7rem;
+            letter-spacing: 1px;
+        }
+
+    .form-label, label {
+        font-weight: 500;
+        color: #555;
+        margin-bottom: 6px;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        border-radius: 12px !important;
+        border: 1.3px solid #ccc;
+        font-size: 1.08rem;
+        padding: 13px 18px;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary.upload-btn.submit-btn {
+        padding: 13px 36px;
+        border-radius: 11px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: .5px;
+        box-shadow: 0 2px 12px rgba(0,123,255,.09);
+    }
+
+    .MandatoryAsterick {
+        color: red;
+        font-weight: bold;
+        font-size: 1.1em;
+        margin-left: 4px;
+    }
+</style>
+
+<script>
+    document.body.classList.add('training-bg');
+</script>
+<div class="training-bg-overlay"></div>
+
+<div class="Training-container">
+    <div class="Training-card">
+        <h3>@Model.TrainingName</h3>
+        <!--<div class="row">
+            <div class="col-12">-->
+                
+                @*<div class="form-group mb-4">
+                    <label for="TrainingName" class="form-label">Training Name</label>
+                    @Html.TextBoxFor(m => m.TrainingName, new { @id = "TrainingName", @class = "form-control", @autocomplete = "off", placeholder = "Please Enter the Training Name", @disabled = "disabled" })
+                </div>*@
+            <!--</div>
+        </div>-->
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group mb-4">
+                    @Html.HiddenFor(m => m.TrainingId)
+                    @Html.HiddenFor(m => m.TrainingName)
+                    <label for="EmployeeCode" class="form-label">Please enter your employee code to register for the training  <span class="MandatoryAsterick">*</span></label>
+
+                    @Html.TextBoxFor(m => m.EmployeeCode, new { @class = "form-control", autocomplete = "off", placeholder = "Please Enter Employee Code", @id = "EmployeeCode", @style = "max-width: 442px;", @value = "", type = "number", min = "0", pattern = "\\d*", oninput = "this.value = this.value.replace(/[^0-9]/g, '');" })
+                    
+                </div>
+
+                <div class="form-group mb-4">                  
+                    <label for="EmployeeCode" class="form-label">Please enter your employee name  <span class="MandatoryAsterick">*</span></label>
+                    @Html.TextBoxFor(m => m.EmployeeName, new { @class = "form-control", autocomplete = "off", placeholder = "Please Enter Employee Code", @id = "EmployeeName", @style = "max-width: 442px;", @value = ""})
+                </div>
+
+                <div class="form-group mb-4">                 
+                    <label for="EmployeeCode" class="form-label">Please enter your employee email <span class="MandatoryAsterick">*</span></label>
+                    @Html.TextBoxFor(m => m.EmployeeEmail, new { @class = "form-control", autocomplete = "off", placeholder = "Please Enter Employee Code", @id = "EmployeeEmail", @style = "max-width: 442px;", @value = ""})                   
+                </div>
+
+            </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+            <div class="col-12">
+                <div class="form-group d-flex justify-content-end">
+                    <button type="button" class="btn btn-primary upload-btn submit-btn" id="submitTrainingButton">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery UI CSS/JS for autocomplete -->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<!-- Toastr CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<!-- Toastr JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function () {
+    @*$("#EmployeeName").autocomplete({
+        minLength: 1,
+        source: function (request, response) {
+            $("#autocomplete-loading-indicator").show(); // Show loading indicator
+
+            $.ajax({
+                url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                type: "POST",
+                dataType: "json",
+                data: {
+                    EmployeeName: request.term.replace(/(^\w{1})|(\s{1}\w{1})/g, function(match) {
+                        return match.toUpperCase();
+                    })
+                },
+                success: function (data) {
+                    $("#autocomplete-loading-indicator").hide(); // Hide loading indicator
+
+                    if (data && data.IsSuccess) {
+                        var obj = JSON.parse(data.sData);
+                        response($.map(obj, function (item) {
+                            return {
+                                label: item.EmpName,
+                                value: item.DomainId,
+                                email: item.EmailId,
+                                empcode: item.EmpCode, // Fix property name (was empcode)
+                                DeptName: item.DeptName,
+                                CountryName: item.CountryName
+                            };
+                        }));
+                    }
+                },
+                error: function () {
+                    $("#autocomplete-loading-indicator").hide(); // Hide loading indicator on error
+                    console.log('Error fetching autocomplete data');
+                }
+            });
+        },
+        open: function () {
+            $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+        },
+        close: function () {
+            $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+        },
+        select: function (event, ui) {
+            // Set fields from selection
+            $("#EmployeeName").val(ui.item.label);
+            $("#DomainId").val(ui.item.value);
+            $("#EmployeeEmail").val(ui.item.email);
+            $("#EmployeeCode").val(ui.item.empcode);
+            return false;
+        }
+    });*@
+
+    $("#submitTrainingButton").click(function () {
+        var trainingName = $("#TrainingName").val();
+        var employeeCode = $("#EmployeeCode").val();
+        var employeeName = $("#EmployeeName").val();
+        var employeeEmail = $("#EmployeeEmail").val();
+
+        // Client-side validation
+        if (!trainingName) {
+            toastr.warning("Training Name is required.");
+            $("#TrainingName").focus();
+            return false;
+        }
+
+        if (!employeeName) {
+            toastr.warning("Employee Name is required.");
+            $("#EmployeeName").focus();
+            return false;
+        }
+
+        if (!employeeCode) {
+            toastr.warning("Employee Code is required.");
+            $("#EmployeeCode").focus();
+            return false;
+        }
+
+        if (!employeeEmail) {
+            toastr.warning("Employee Email is required.");
+            $("#EmployeeEmail").focus();
+            return false;
+        }
+
+
+        $.ajax({
+            url: '@Url.Action("SaveAttendanceDetails", "Admin")',
+            type: 'POST',
+            data: JSON.stringify({
+                TrainingName: trainingName,
+                TrainingId: $("#TrainingId").val(),
+                EmployeeName: employeeName,
+                EmployeeCode: employeeCode,
+                EmployeeEmail: employeeEmail              
+            }),
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                if (response.success) {
+                    toastr.success(response.message);
+                    // Optionally clear fields
+                    $("#EmployeeCode").val('');
+                    $("#EmployeeName").val('');
+                    $("#EmployeeEmail").val('');
+                    // Redirect to Response Submitted view after short delay
+                    setTimeout(function () {
+                        window.location.href = '@Url.Action("ResoponseSubmittedView", "Admin")';
+                    }, 1200); // 1200ms delay allows toastr to show before redirect
+                } else {
+                    toastr.error(response.message || "Error saving attendance.");
+                }
+            },
+            error: function () {
+                toastr.error("Error saving attendance.");
+            }
+        });
+    });
+});
+</script>

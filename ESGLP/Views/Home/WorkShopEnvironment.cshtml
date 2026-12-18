@@ -1,0 +1,205 @@
+﻿@using ESGLP.Models;
+@using System.Configuration;
+@{
+    ViewBag.Title = "WorkShopEnvironment";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+    /* Hover Effect for Grid Items */
+    .grid-item:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-5px);
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr); /* 5 items per row */
+        gap: 20px;
+        padding: 20px;
+        font-family: 'Arial', sans-serif;
+        max-width: 1200px; /* Adjust based on layout */
+        margin: auto;
+    }
+
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+
+<!DOCTYPE html>
+
+<div class="breadcrumb1">
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("TrainingCalendar", "Home")">    <span class="text">  Training </span></a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("RecordedSessions", "Home")">    <span class="text">  Recorded Sessions </span></a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("WorkShopCategories", "Home")">    <span class="text">  WorkShop </span></a>
+    </div>
+
+    <div class="crumb current">
+        <span class="text"> Environment </span>
+    </div>
+</div>
+
+<div class="video-grid">
+    @if (ViewBag.Type2Video != null)
+    {
+
+        foreach (VideoUpload videoDetails in ViewBag.Type2Video)
+        {
+            string filePath = Path.Combine(ConfigurationManager.AppSettings["VideoUploadPath"], videoDetails.FileName);
+
+            string videoUrl = Url.Content($"~/UploadedFiles/{videoDetails.FileName}");
+
+            DateTime updatedOn = videoDetails.UpdatedOn ?? DateTime.MinValue;
+            bool isNew = (DateTime.Now - updatedOn).TotalDays <= 15;
+
+            <div class="grid-item" onclick="openVideoModal('@videoUrl')">
+                <img src="~/Content/Icon/GIF/video-channel_14255778.gif" alt="Video Thumbnail">
+                <p>@videoDetails.VideoTitle</p>
+                @if (isNew)
+                {
+                    <span class="new-label">New</span>
+                }
+            </div>
+        }
+    }
+</div>
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <video id="modalVideo" controls autoplay style="width: 100%; border-radius: 10px; cursor: pointer;" controlsList="nodownload" oncontextmenu="return false;">
+                    <source id="videoSource" src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    let currentVideoUrl = '';
+
+    function openVideoModal(videoUrl) {
+        currentVideoUrl = videoUrl; // Store the video URL
+        document.getElementById('videoSource').src = videoUrl;
+        document.getElementById('modalVideo').load();
+        $('#videoModal').modal('show');
+    }
+
+    // Disable right-click on the video
+    document.getElementById('modalVideo').addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+    });
+
+    document.getElementById('modalVideo').addEventListener('click', function () {
+        var videoSrc = document.getElementById('videoSource').src;
+
+
+        var videoWindow = window.open('', '_blank');
+        var desiredWidth = '80%';
+
+        videoWindow.document.write(`
+                                <html>
+                                    <head>
+                                        <title>Video</title>
+                                    </head>
+                                    <body style="margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #000;">
+                                        <video id="fullscreenVideo" controls autoplay style="width: ${desiredWidth}; height: auto;" controlsList="nodownload nofullscreen">
+                                            <source src="${videoSrc}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </body>
+                                </html>
+                            `);
+
+        videoWindow.document.close();
+        videoWindow.onload = function () {
+            var fullscreenVideo = videoWindow.document.getElementById('fullscreenVideo');
+
+            // Request fullscreen if supported
+            if (fullscreenVideo.requestFullscreen) {
+                fullscreenVideo.requestFullscreen();
+            } else if (fullscreenVideo.mozRequestFullScreen) {
+                fullscreenVideo.mozRequestFullScreen();
+            } else if (fullscreenVideo.webkitRequestFullscreen) {
+                fullscreenVideo.webkitRequestFullscreen();
+            } else if (fullscreenVideo.msRequestFullscreen) {
+                fullscreenVideo.msRequestFullscreen();
+            }
+        };
+    });
+
+    $('#videoModal').on('hidden.bs.modal', function () {
+        const videoElement = document.getElementById('modalVideo');
+        videoElement.pause();
+        videoElement.currentTime = 0;
+    });
+    function openTab(event, tabId) {
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Deactivate all tab content
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => content.classList.remove('active'));
+
+        // Activate the clicked tab and its content
+        event.currentTarget.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+</script>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+</head>
+<body>
+    <div>
+
+    </div>
+</body>
+</html>

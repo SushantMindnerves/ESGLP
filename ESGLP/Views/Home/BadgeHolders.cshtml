@@ -1,0 +1,202 @@
+﻿
+@{
+    ViewBag.Title = "BadgeHolders";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    .fact-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 0px;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .fact-card {
+        background-color: #fefeff87;
+        padding: 0px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        max-width: 100%;
+        margin: 10px;
+    }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .fact-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    .fact-container a {
+        display: block;
+        color: #000000;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 0;
+        border: none;
+        transition: color 0.3s ease, text-decoration 0.3s ease;
+    }
+
+        .fact-container a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+    .fact-card a {
+        padding: 10px;
+    }
+
+    #search-container {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    #search-box {
+        padding: 10px;
+        font-size: 16px;
+        width: 50%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    #search-container {
+        margin-left: 1%;
+        margin-top: 15px;
+    }
+
+
+    #search-box {
+        width: 300px;
+        max-width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        #search-box:focus {
+            border-color: #004080;
+            box-shadow: 0 4px 8px rgba(0, 64, 128, 0.2);
+        }
+
+
+    #pdf-container a span {
+        background-color: red;
+        font-weight: bold;
+    }
+
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+<body>
+    <!--<div class="header">
+        <div></div>-->
+    <!-- Empty div for spacing -->
+    <!--<div class="header-title">
+            <a href="@Url.Action("Index", "Home")"> Home </a> >>
+            Badge Holder
+        </div>
+        <a href="@Url.Action("Index", "Home")" class="back-button" style="color:#fff">Back</a>
+    </div>-->
+
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Badge Holder</span>
+        </div>
+    </div>
+
+
+    <div class="grid" id="dynamicGrid"></div>
+
+    <script>
+
+        const gridData = [
+            { icon: '@Url.Content("~/Content/Icon/GIF/winners_14164996.gif")', label: 'Nomination for Sustainability Warriors', link: '@Url.Action("NominationforSustainabilityWarriors", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate1' }, // Icon for nominations
+            { icon: '@Url.Content("~/Content/Icon/GIF/winner_17503318.gif")', label: 'Sustainability Warrior of the Month', link: '@Url.Action("SustainabilityWarrioroftheMonth", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate2' }, // Icon for monthly recognition
+            { icon: '@Url.Content("~/Content/Icon/GIF/medal_13311751.gif")', label: 'Sustainability Champion of the Month', link: '@Url.Action("SustainabilityChampionoftheMonth", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate3' }, // Icon for champion recognition
+            { icon: '@Url.Content("~/Content/Icon/GIF/delivery_18485011.gif")', label: 'ResGen Excellence in Manufacturing Plants', link: '@Url.Action("ResGenExcellenceinManufacturingPlants", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate4' }, // Icon for manufacturing excellence
+            { icon: '@Url.Content("~/Content/Icon/GIF/adaptability_17905281.gif")', label: 'ResGen Excellence at Projects', link: '@Url.Action("ResGenExcellenceatProjects", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate5' }, // Icon for project-based excellence
+            { icon: '@Url.Content("~/Content/Icon/GIF/pie-chart_16275744.gif")', label: 'ResGen Excellence in OMS', link: '@Url.Action("ResGenExcellenceinOMS", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate6' }, // Icon for operational and maintenance excellence
+            { icon: '@Url.Content("~/Content/Icon/GIF/personnel_17905666.gif")', label: 'ResGen Excellence at SE Forge', link: '@Url.Action("ResGenExcellenceatSEForge", "Home")',startDate: '@ViewBag.BadgeHoldersMaxDate7' } // Icon for forge-specific excellence
+        ];
+
+        const gridContainer = document.getElementById('dynamicGrid');
+        const currentDate = new Date();
+
+        gridData.forEach(item => {
+            const linkElement = document.createElement('a');
+            linkElement.href = item.link;
+            linkElement.classList.add('grid-item');
+
+            const iconElement = document.createElement('img');
+            iconElement.src = item.icon;
+
+            const labelElement = document.createElement('p');
+            labelElement.textContent = item.label;
+            debugger;
+            // Calculate if the "New" label should be displayed
+            const startDate = new Date(item.startDate);
+            const timeDifference = currentDate - startDate;
+            const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+            // Add "New" label if within 15 days
+            if (daysDifference >= 0 && daysDifference <= 15) {
+                const newLabelElement = document.createElement('span');
+                newLabelElement.textContent = 'New';
+                newLabelElement.classList.add('new-label');
+                labelElement.appendChild(newLabelElement);
+            }
+
+            linkElement.appendChild(iconElement);
+            linkElement.appendChild(labelElement);
+            gridContainer.appendChild(linkElement);
+        });
+
+
+    </script>
+</body>
+</html>
+

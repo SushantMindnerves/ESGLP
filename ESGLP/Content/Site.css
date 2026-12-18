@@ -1,0 +1,501 @@
+﻿body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: 12px !important;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+.bg-primary {
+    background-color: #ffffff !important;
+    /* background-image: linear-gradient(to right bottom, #003b72, #005688, #007194, #008b96, #0aa391);*/
+    /*background-image: linear-gradient(to right bottom, #007194, #007194, #007194, #008b96, #0aa391);*/
+}
+
+.text-info {
+    color: #fff !important;
+}
+
+
+table thead tr {
+    background: linear-gradient(45deg, #fbfbfb, #e5eff7);
+    color: #055dbb !important;
+}
+
+.table td, .table th {
+    padding: .5rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    padding: 6px 7px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    border: 2px solid #bfb8b8;
+    text-align: center;
+    font-size: 12px !important;
+}
+
+
+table.dataTable tbody th, table.dataTable tbody td {
+    padding: 6px 7px;
+    font-size: 14px;
+    border: 2px solid #bfb8b8;
+    font-size: 14px !important;
+    color: #000000; 
+}
+
+.btn-action {
+    color: #fff;
+    background: #007194;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+  margin: 0;
+    padding-top: 70px;
+}
+
+.search-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 70px;
+}
+
+    .search-bar input {
+        width: 60%;
+        padding: 12px 20px;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        outline: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        margin-bottom: 10px;
+    }
+
+        .search-bar input:focus {
+            border-color: #055dbb;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ededed6e;
+    margin-top: 10px;
+    border-radius: 20px;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    padding-top: 10vh;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.grid-item {
+    background-color: #ffffff59 !important;
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border-top: 4px solid transparent;
+}
+
+    /*  .grid-item:hover {
+                        transform: scale(1.08);
+                        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+                        border-top-color: #007bff;
+                    }
+        */
+
+    .grid-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .grid-item i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: #055dbb;
+    }
+
+    .grid-item p {
+        margin: 0;
+        font-size: 12px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .grid-item:nth-child(odd) {
+        background-color: #fdfdfd;
+    }
+
+    .grid-item:nth-child(even) {
+        background-color: #f7faff;
+    }
+
+    .grid-item a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+
+.tab-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0px 2px 5px;
+    width: fit-content;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    color: #005688;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    position: relative;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    /* Active Tab Styling */
+    .tab.active {
+        color: #fff;
+        background: linear-gradient(to right, #5c6bc0, #3f51b5);
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+        background-image: linear-gradient(to right bottom, #007194, #007194, #007194, #008b96, #0aa391);
+    }
+
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    /* Active Tab Content */
+    .tab-content.active {
+        display: block;
+    }
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #055dbb;
+    border-radius: 25px;
+    margin-top: 5px;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    flex-grow: 1;
+    color: #055dbb;
+}
+
+.back-button {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #055dbb;
+    padding: 3px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.navbar {
+    padding: .0rem 1rem 0rem 0rem;
+    /*    padding: .0rem 1rem;*/
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for tablets */
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for small screens */
+        gap: 10px; /* Reduce gap for smaller screens */
+        padding: 10px; /* Reduce padding for smaller screens */
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+    .grid {
+        grid-template-columns: 1fr; /* Single column for very small screens */
+        gap: 5px; /* Further reduce gap */
+        padding: 5px; /* Reduce padding further */
+    }
+}
+
+.icon-left, .icon-right {
+    bottom: 15px;
+    z-index: 100;
+    position: fixed; /* Ensure they're fixed to the corners */
+}
+
+.icon-left {
+    left: 30px;
+}
+
+.icon-right {
+    right: 30px;
+}
+
+.corner-icon-lable {
+    font-size: 15px;
+    color: #055dbb;
+    font-weight: 600;
+}
+
+.ico-img {
+    width: 42px;
+    height: 42px;
+    transition: transform 0.3s;
+}
+
+/* Tablet screens */
+@media (max-width: 768px) {
+    .icon-left, .icon-right {
+        bottom: 10px; /* Adjust bottom spacing */
+    }
+
+    .icon-left {
+        left: 20px; /* Adjust left position */
+    }
+
+    .icon-right {
+        right: 20px; /* Adjust right position */
+    }
+
+    .corner-icon-lable {
+        font-size: 13px; /* Slightly smaller font */
+    }
+
+    .ico-img {
+        width: 35px; /* Reduce icon size */
+        height: 35px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+    .icon-left, .icon-right {
+        bottom: 5px; /* Further reduce bottom spacing */
+    }
+
+    .icon-left {
+        left: 15px; /* Reduce left spacing */
+    }
+
+    .icon-right {
+        right: 15px; /* Reduce right spacing */
+    }
+
+    .corner-icon-lable {
+        font-size: 12px; /* Smaller font for tight spacing */
+    }
+
+    .ico-img {
+        width: 30px; /* Smaller icon size for small screens */
+        height: 30px;
+    }
+
+    .col {
+        margin-top: -10px !important;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+    .icon-left, .icon-right {
+        bottom: 2px; /* Minimal spacing for very small screens */
+    }
+
+    .icon-left {
+        left: 10px;
+    }
+
+    .icon-right {
+        right: 10px;
+    }
+
+    .corner-icon-lable {
+        font-size: 11px; /* Compact text */
+    }
+
+    .ico-img {
+        width: 25px;
+        height: 25px; /* Further reduce icon size */
+    }
+
+    .col {
+        margin-top: -10px !important;
+    }
+}
+
+
+.navbar .ico-img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar .ico-img {
+        width: 35px; /* Slightly smaller on tablet screens */
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar .ico-img {
+        width: 30px; /* Smaller on mobile screens */
+        height: 30px;
+    }
+}
+
+.breadcrumb1 {
+    display: flex;
+    gap: 0px;
+    margin-top: 10px;
+    margin-left: 40px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.crumb {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(45deg, #fbfbfb, #cbdef3);
+    color: #055dbb;
+    padding: 8px 45px;
+    border-radius: 5px 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    margin-left: -30px;
+    font-size: 14px; /* Default font size */
+    white-space: nowrap; /* Prevent text from wrapping */
+    z-index: auto; /* Automatically handle stacking order */
+}
+
+    .crumb.current {
+        background: #055dbb;
+        color: #fff;
+    }
+
+    .crumb:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    }
+
+/* Responsive Design */
+@media (max-width: 768px) { /* Tablet screens */
+    .breadcrumb1 {
+        margin-left: 20px;
+        gap: 10px; /* Add some spacing */
+    }
+
+    .crumb {
+        padding: 6px 30px; /* Reduce padding */
+        font-size: 13px; /* Smaller text */
+        margin-left: -15px; /* Reduce overlap spacing */
+    }
+}
+
+@media (max-width: 480px) { /* Mobile screens */
+    .breadcrumb1 {
+        flex-direction: column; /* Stack items vertically */
+        align-items: flex-start; /* Align items to the left */
+        margin-left: 10px;
+        gap: 5px;
+    }
+
+    .crumb {
+        padding: 8px 20px; /* Reduce padding further */
+        margin-left: 0; /* Remove overlap for vertical stacking */
+        font-size: 12px; /* Smaller font size for compact design */
+    }
+
+        .crumb.current {
+            border-radius: 5px; /* Simplify for smaller screens */
+        }
+}
+
+ thead th {
+    border-bottom-width: 2px;
+    font-size: 12px;
+}
+.revert-button {
+    background-color: #f44336; /* Red */
+    color: white;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    box-sizing: border-box;
+    display: inline-block;
+    min-width: 1.5em;
+    padding: .5em 0em;
+    margin-left: 2px;
+    text-align: center;
+    text-decoration: none !important;
+    cursor: pointer;
+    color: #333 !important;
+    border: 1px solid transparent;
+    border-radius: 2px;
+}

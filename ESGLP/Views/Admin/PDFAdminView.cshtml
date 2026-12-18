@@ -1,0 +1,197 @@
+﻿
+@{
+    ViewBag.Title = "PDFAdminView";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suzlon PDF Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DearFlip CSS -->
+    @*<link href="./dflip/css/dflip.min.css" rel="stylesheet" type="text/css">
+    <link href="./dflip/css/themify-icons.min.css" rel="stylesheet" type="text/css">*@
+
+    <link href="~/dflip/css/dflip.min.css" rel="stylesheet" />
+    <link href="~/dflip/css/themify-icons.min.css" rel="stylesheet" />
+
+    <style>
+        /* Thumbnail Cards */
+        .thumb-card {
+            position: relative;
+            width: 180px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: white;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+            opacity: 0;
+        }
+
+            .thumb-card.show {
+                opacity: 1;
+            }
+
+            .thumb-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            }
+
+            .thumb-card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                display: block;
+            }
+
+        .delete-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: red;
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .pdf-name {
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 6px 4px;
+            font-weight: 500;
+            color: #374151;
+            word-break: break-word;
+        }
+
+        .hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            color: white;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            border-radius: 0.75rem;
+            cursor: pointer;
+        }
+
+        .thumb-card:hover .hover-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10" style="margin-top:50px">
+
+    <h1 class="text-3xl font-bold mb-8 text-gray-800">📖 Suzlon PDF Dashboard</h1>
+
+    <!-- Upload Card -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md mb-10">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700">Upload PDF & Thumbnail</h2>
+        <form id="uploadForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-600">Select PDF file</label>
+                <input type="file" id="pdfInput" accept="application/pdf" required
+                       class="block w-full text-sm border rounded p-2">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-600">Select Thumbnail image</label>
+                <input type="file" id="thumbInput" accept="image/*" required
+                       class="block w-full text-sm border rounded p-2">
+            </div>
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-xl font-semibold transition">
+                Upload & Create Flipbook
+            </button>
+        </form>
+    </div>
+
+    <!-- Thumbnails Grid -->
+    <!--<div id="thumbContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">-->
+        <!-- Uploaded thumbnails will appear here -->
+    <!--</div>-->
+
+    <!-- DearFlip Scripts -->
+    @*<script src="./dflip/js/libs/jquery.min.js"></script>
+        <script src="./dflip/js/dflip.min.js"></script>*@
+    @*<script src="~/dflip/js/libs/jquery.min.js"></script>
+    <script src="~/dflip/js/dflip.min.js"></script>
+
+
+    <script>
+    const form = document.getElementById("uploadForm");
+        const pdfInput = document.getElementById("pdfInput");
+        const thumbInput = document.getElementById("thumbInput");
+        const thumbContainer = document.getElementById("thumbContainer");
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+
+            const pdfFile = pdfInput.files[0];
+            const thumbFile = thumbInput.files[0];
+
+            if (!pdfFile || !thumbFile) {
+                alert("Please select both PDF and thumbnail files.");
+                return;
+            }
+            
+            const pdfURL = URL.createObjectURL(pdfFile);
+            const thumbURL = URL.createObjectURL(thumbFile);
+
+            // Create thumbnail card
+            const card = document.createElement("div");
+            card.className = "thumb-card _df_thumb cursor-pointer";
+            card.setAttribute("source", pdfURL);
+            card.setAttribute("thumb", thumbURL);
+
+            // Fade-in animation
+            setTimeout(() => card.classList.add("show"), 10);
+
+            // Delete button
+            const deleteBtn = document.createElement("div");
+            deleteBtn.className = "delete-btn";
+            deleteBtn.innerText = "×";
+            deleteBtn.onclick = () => card.remove();
+            card.appendChild(deleteBtn);
+
+            // Thumbnail image
+            const img = document.createElement("img");
+            img.src = thumbURL;
+            card.appendChild(img);
+
+            // Hover overlay
+            const overlay = document.createElement("div");
+            overlay.className = "hover-overlay";
+            overlay.innerText = "Click to Open PDF";
+            card.appendChild(overlay);
+
+            // PDF name
+            const label = document.createElement("div");
+            label.className = "pdf-name";
+            label.innerText = pdfFile.name;
+            card.appendChild(label);
+
+            thumbContainer.appendChild(card);
+
+            form.reset();
+
+            // Initialize DearFlip for new card
+            $(card).dFlip();
+        });</script>*@
+</body>
+</html>
+
+

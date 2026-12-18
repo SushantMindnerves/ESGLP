@@ -1,0 +1,58 @@
+﻿@using System.Web.Optimization
+@using ESGLP.Models
+@model ESGLP.Models.UserInfo
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login Sustainability</title>
+    <link rel="shortcut icon" href="~/images/favicon.ico" type="images/favicon.ico">
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/Login.css" rel="stylesheet" />
+    <link href="~/Content/customstyle.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery.min.js"></script>
+    <script src="~/Scripts/popper.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery-ui.js"></script>
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+    <link href="~/Content/toastr.css" rel="stylesheet" />
+    <script src="~/Scripts/toastr.js"></script>
+</head>
+<body>
+    <div id="login">
+        @using (Html.BeginForm("ValidateUser", "Login", FormMethod.Post, new { @class = "login", @id = "form" }))
+        {
+            <img src="~/images/suzlon-logo.png">
+            <h1 style="margin-top:15px;color:#00978d;"><b> Sustainability</b></h1>
+            @Html.AntiForgeryToken()
+            @Html.TextBoxFor(m => m.DomainID, null, new { placeholder = "Username", autofocus = "autofocus", @autocomplete = "off" })
+            @Html.PasswordFor(m => m.Password, new { placeholder = "Password", autofocus = "autofocus" })
+            <button id="Login" type="submit">Sign in</button>
+        }
+    </div>
+</body>
+</html>
+@if ((string)TempData["errormsg"] != null)
+{
+    <script type="text/javascript">toastr.warning("@TempData["errormsg"]", "Warning");</script>
+}
+<script type="text/javascript">
+    $("#form").submit(function (e) {
+
+        if ($("#DomainID").val() == "") {
+            toastr.warning("Please enter user name.", "Warning");
+            return false;
+        }
+
+        if ($("#Password").val() == "") {
+            toastr.warning("Please enter password.", "Warning");
+            return false;
+        }
+    });
+</script>

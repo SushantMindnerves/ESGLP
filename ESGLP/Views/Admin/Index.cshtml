@@ -1,0 +1,183 @@
+﻿@using System.Configuration;
+@using ESGLP.Models;
+@{
+    ViewBag.Title = "Index";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive UI Layout with Links</title>
+    <style>
+        .col-4-bg {
+            grid-template-columns: repeat(4, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            padding: 5%;
+        }
+
+        .col-4-bglatestUpdate {
+            grid-template-columns: repeat(1, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            padding: 5%;
+        }
+
+        .latestUpdate {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            padding: 7px 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ededed78;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        .regulatoryUpdates {
+            background-color: #ffffff !important;
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border-top: 4px solid transparent;
+            height: 85px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animated-text {
+            position: relative;
+            bottom: 100%;
+            width: 100%;
+            font-size: 13px !important;
+            padding-left: 20px;
+            animation: moveUp 6s ease-in-out infinite;
+            animation-play-state: running;
+        }
+
+            .animated-text:hover {
+                animation-play-state: paused;
+            }
+
+        @@keyframes moveUp {
+            0% {
+                bottom: -150%;
+            }
+
+            100% {
+                bottom: 150%;
+            }
+        }
+
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">
+                <span class="text">Home</span>
+            </a>
+        </div>
+        <div class="crumb current">
+            <span class="text">Admin page</span>
+        </div>
+    </div>
+    <div class="row" style="display: flex;">
+
+
+        <div class="col-sm-10" style="padding: 2%;">
+            <div class="row grid col-5-bg" id="AdmindynamicGrid1"></div>
+        </div>
+
+
+    </div>
+
+    <script type="text/javascript">
+
+        const gridData4 = [
+            { icon: '@Url.Content("~/Content/Icon/GIF/upload document.gif")', label: 'Upload Document', link: '@Url.Action("UploadDocument", "Admin")', isTargetBlank: false, addedDate: '2025-02-24'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/upload video.gif")', label: 'Upload Video', link: '@Url.Action("UploadVideo", "Admin")', isTargetBlank: false,  addedDate: '2025-02-24'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/Fact for admin.gif")', label: 'Upload fact ', link: '@Url.Action("Uploadfact", "Admin")', isTargetBlank: false,  addedDate: '2025-02-24'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/web-structure_14447638.gif")', label: 'Slam Book ', link: '@Url.Action("UploadDocumentSlamBook", "Admin")', isTargetBlank: false,  addedDate: '2025-02-24'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/presentation_15374755.gif")', label: 'Training ', link: '@Url.Action("Training", "Admin")', isTargetBlank: false,  addedDate: '2025-09-29'},
+
+        ];
+
+        const gridContainer4 = document.getElementById('AdmindynamicGrid1');
+
+
+        bindItems(gridData4, gridContainer4);
+
+        function bindItems(gridData, gridContainer) {
+            const currentDate = new Date();
+
+            gridData.forEach(item => {
+                const linkElement = document.createElement('a');
+                linkElement.href = item.link;
+                if (item.isTargetBlank) {
+                    linkElement.target = '_blank';
+                }
+                linkElement.classList.add('grid-item');
+
+                const iconElement = document.createElement('img');
+                iconElement.src = item.icon;
+
+                const labelElement = document.createElement('p');
+                labelElement.textContent = item.label;
+
+                if (item.addedDate) {
+                    const addedDate = new Date(item.addedDate);
+                    const daysDifference = (currentDate - addedDate) / (1000 * 60 * 60 * 24);
+                    if (daysDifference <= 15) {
+                        const newLabel = document.createElement('span');
+                        newLabel.textContent = 'New';
+                        newLabel.classList.add('new-label');
+                        labelElement.appendChild(newLabel);
+                    }
+                }
+
+                linkElement.appendChild(iconElement);
+                linkElement.appendChild(labelElement);
+
+                gridContainer.appendChild(linkElement);
+            });
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+    <style>
+        .col-4-bg {
+            grid-template-columns: repeat(2, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            /*border: 1px solid #838383;*/
+            padding: 5%;
+        }
+
+        .col-4-bglatestUpdate {
+            grid-template-columns: repeat(1, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            padding: 5%;
+        }
+
+        .latestUpdate {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            padding: 7px 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ededed78;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        .regulatoryUpdates {
+            background-color: #ffffff !important;
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border-top: 4px solid transparent;
+            height: 85px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animated-text {
+            position: relative;
+            width: 100%;
+            font-size: 13px !important;
+            padding-left: 20px;
+            animation: moveUp 7s linear infinite;
+            max-height: none; /* Ensure no height limit */
+            overflow: hidden; /* Keep scrolling behavior */
+            white-space: nowrap;
+            display: block;
+        }
+
+            .animated-text:hover {
+                animation-play-state: paused;
+            }
+
+        .latestUpdate {
+            display: block; /* Change from grid */
+            padding: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ededed78;
+            border-radius: 20px;
+        }
+
+        @@keyframes moveUp {
+            0% {
+                bottom: -150%;
+            }
+
+            100% {
+                bottom: 150%;
+            }
+        }
+
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")"> <span class="text">Home</span> </a>
+        </div>
+        <div class="crumb">
+            <a href="@Url.Action("BU", "Home")"> <span class="text">Business Units</span> </a>
+        </div>
+        <div class="crumb current">
+            <span class="text">OMS Business</span>
+        </div>
+    </div>
+
+    <div class="grid" id="dynamicGrid"></div>
+
+    <script>
+        const gridData = [
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/efficiency_16678243.gif")',
+                label: "KPI’s and Scorecard",
+                link: '@Url.Action("KPIOMSBusiness", "Home")',
+                startDate: '@ViewBag.BusinessUnitMaxDateForInsideTabs9',
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/route_11201859.gif")',
+                label: "Roadmap",
+                link: '@Url.Action("RoadmapOMSBusiness", "Home")',
+                startDate: '@ViewBag.BusinessUnitMaxDateForInsideTabs9',
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/growth_16059849.gif")',
+                label: "Performance",
+                link: '@Url.Action("PerformanceOMSBusiness", "Home")',
+                startDate: '@ViewBag.BusinessUnitMaxDateForInsideTabs10',
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/homework_12035155.gif")',
+                label: "SPOC-Sustainability Site Level",
+                link: '@Url.Action("SPOCSustainabilitySiteLevelOMSBusiness", "Home")',
+                startDate: '@ViewBag.BusinessUnitMaxDateForInsideTabs11',
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/Platfrom.gif")',
+                label: "ESG Platform",
+                link: '@Url.Action("ESGPlatformOMSBusiness", "Home")',
+                startDate: '@ViewBag.BusinessUnitMaxDateForInsideTabs12',
+            },
+        ];
+
+
+        const gridContainer = document.getElementById('dynamicGrid');
+        const currentDate = new Date();
+
+        gridData.forEach(item => {
+            const linkElement = document.createElement('a');
+            linkElement.href = item.link;
+            linkElement.classList.add('grid-item');
+
+            const iconElement = document.createElement('img');
+            iconElement.src = item.icon;
+
+            const labelElement = document.createElement('p');
+            labelElement.textContent = item.label;
+            debugger;
+            // Calculate if the "New" label should be displayed
+            const startDate = new Date(item.startDate);
+            const timeDifference = currentDate - startDate;
+            const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+            // Add "New" label if within 15 days
+            if (daysDifference >= 0 && daysDifference <= 15) {
+                const newLabelElement = document.createElement('span');
+                newLabelElement.textContent = 'New';
+                newLabelElement.classList.add('new-label');
+                labelElement.appendChild(newLabelElement);
+            }
+
+            linkElement.appendChild(iconElement);
+            linkElement.appendChild(labelElement);
+            gridContainer.appendChild(linkElement);
+        });
+    </script>
+</body>
+
+</html>

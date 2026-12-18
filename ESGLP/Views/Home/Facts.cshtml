@@ -1,0 +1,150 @@
+﻿@{
+    ViewBag.Title = "Facts";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div class="bg"></div>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Digital Zone</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+
+
+        .fact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .fact-card {
+            background-color: #fefeff87;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgb(0 0 0 / 29%);
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+
+            .fact-card:hover {
+                transform: translateY(-10px);
+            }
+
+            .fact-card p {
+                color: #000000;
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+        @@media (min-width: 600px) {
+            .fact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (min-width: 900px) {
+            .fact-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        #pdf-container a span {
+            background-color: red;
+            font-weight: bold;
+        }
+
+
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Sustainability Facts</span>
+        </div>
+    </div>
+    <div class="fact-container">
+        @if (ViewBag.Type1fact != null)
+        {
+            foreach (var fact in ViewBag.Type1fact)
+            {
+                <div class="fact-card" data-created-date="@fact.SubmittedOn?.ToString(" yyyy-MM-dd")">
+                    <p>
+                        @fact.FactDescription
+                        @if ((DateTime.Now - (fact.SubmittedOn ?? DateTime.MinValue)).TotalDays <= 15)
+                        {
+                            <span class="new-label">New</span>
+                        }
+                    </p>
+                </div>
+            }
+        }
+    </div>
+
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const factCards = document.querySelectorAll(".fact-card");
+
+        factCards.forEach(card => {
+            const createdDate = card.getAttribute("data-created-date");
+            if (!createdDate) return;
+
+            const created = new Date(createdDate);
+            const today = new Date();
+            const timeDifference = today - created;
+            const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+
+            // Add "New" label if within 15 days
+            if (daysDifference <= 15) {
+                const newLabel = document.createElement("span");
+                newLabel.classList.add("new-label");
+                newLabel.textContent = "New";
+                card.querySelector("p").appendChild(newLabel);
+            }
+        });
+    });
+</script>

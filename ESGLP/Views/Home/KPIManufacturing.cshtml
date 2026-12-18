@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <!--<div class="header">
+        <div></div>-->
+    <!-- Empty div for spacing -->
+    <!--<div class="header-title">
+            <a href="@Url.Action("Index", "Home")"> Home </a> >>
+            <a href="@Url.Action("BU", "Home")"> Business Units </a>  >>
+            Manufacturing
+
+        </div>
+        <a href="@Url.Action("BU", "Home")" class="back-button" style="color:#fff">Back</a>
+    </div>-->
+
+    <div class="breadcrumb1">
+
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">  <span class="text">  Home </span>  </a>
+
+        </div>
+
+
+        <div class="crumb">
+            <a href="@Url.Action("BU", "Home")"> <span class="text">  Business Units </span> </a>
+
+        </div>
+
+        <div class="crumb">
+            <a href="@Url.Action("Manufacturing", "Home")"> <span class="text">  Manufacturing </span> </a>
+
+        </div>
+
+        <div class="crumb current">
+            <span class="text">KPI’s and Scorecard </span>
+        </div>
+    </div>
+
+    <div style="margin-top: 15px; background: #d4d4d47d; padding: 10px; border-radius: 10px;">
+        <table id="idMyInstance" class="table table-striped table-bordered display">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Plant</th>
+                    <th>Corp HSE BU Head</th>
+                    <th>Email ID Corp HSE BU Head</th>
+                    <th>Plant Head</th>
+                    <th>Email ID Plant Head</th>
+                    <th>HSE Head</th>
+                    <th>Email ID HSE Head</th>
+                    <th>Plant QHSE</th>
+                    <th>Email ID Plant QHSE</th>
+                    <th>HSE Head Maintenance</th>
+                    <th>Email ID HSE Head Maintenance</th>
+                    <th>Plant HR</th>
+                    <th>Email ID Plant HR</th>
+                    <th>Plant Admin</th>
+                    <th>Email ID Plant Admin</th>
+                    <th>Plant Stores</th>
+                    <th>Email ID Plant Stores</th>
+                    <th>Plant OHC</th>
+                    <th>Email ID Plant OHC</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.PlantData != null)
+                {
+                    foreach (var item in ViewBag.PlantData)
+                    {
+                        <tr>
+                            <td>@item.SrNo</td>
+                            <td>@item.Plant</td>
+                            <td>@item.CorpHSEBUHead</td>
+                            <td>@item.EmailIDCorpHSEBUHead</td>
+                            <td>@item.PlantHead</td>
+                            <td>@item.EmailIDPlantHead</td>
+                            <td>@item.HSEHead</td>
+                            <td>@item.EmailIDHSEHead</td>
+                            <td>@item.PlantQHSE</td>
+                            <td>@item.EmailIDPlantQHSE</td>
+                            <td>@item.HSEHeadMaintenance</td>
+                            <td>@item.EmailIDHSEHeadMaintenance</td>
+                            <td>@item.PlantHR</td>
+                            <td>@item.EmailIDPlantHR</td>
+                            <td>@item.PlantAdmin</td>
+                            <td>@item.EmailIDPlantAdmin</td>
+                            <td>@item.PlantStores</td>
+                            <td>@item.EmailIDPlantStores</td>
+                            <td>@item.PlantOHC</td>
+                            <td>@item.EmailIDPlantOHC</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+    </div>
+    <script>
+        $('#idMyInstance').DataTable({
+            autoFill: true,
+            paging: true,
+            search: true,
+            pageLength: 10,
+            responsive: true,
+            "order": [[0, "asc"]],
+            "columnDefs": [
+                {
+                    "targets": 2, 
+                    "width": "120px" 
+                },
+                {
+                    "targets": 4, 
+                    "width": "150px"
+                },
+                {
+                    "targets": 5, 
+                    "width": "100px" 
+                },
+                {
+                    "targets": 6, 
+                    "width": "100px"
+                },
+                {
+                    "targets": 12, 
+                    "width": "100px" 
+                }
+            ]
+        });
+
+    </script>
+
+    <style>
+        #idMyInstance {
+            table-layout: fixed;
+        }
+
+            #idMyInstance th:nth-child(3), #idMyInstance td:nth-child(3) {
+                width: 120px;
+            }
+
+            #idMyInstance th:nth-child(4), #idMyInstance td:nth-child(4) {
+                width: 150px;
+            }
+
+            #idMyInstance th:nth-child(5), #idMyInstance td:nth-child(5) {
+                width: 100px;
+            }
+            #idMyInstance th:nth-child(6), #idMyInstance td:nth-child(6) {
+                width: 100px;
+            } 
+            #idMyInstance th:nth-child(12), #idMyInstance td:nth-child(12) {
+                width: 100px;
+            }
+    </style>
+</body>
+</html>
+
+

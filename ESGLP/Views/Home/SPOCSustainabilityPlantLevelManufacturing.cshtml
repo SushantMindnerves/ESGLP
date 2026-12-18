@@ -1,0 +1,313 @@
+﻿@{
+    ViewBag.Title = "SPOCSustainabilityPlantLevelManufacturing";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievers</title>
+    <style>
+        .fact-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .fact-card {
+            background-color: #fefeff87;
+            padding: 0px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            max-width: 100%;
+            margin: 10px;
+        }
+
+            .fact-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .fact-card h3 {
+                color: #333;
+                margin-bottom: 20px;
+                font-size: 14px;
+                font-weight: bold;
+                text-align: center;
+            }
+
+        .fact-container a {
+            display: block;
+            color: #000000;
+            font-size: 14px;
+            text-decoration: none;
+            padding: 0;
+            border: none;
+            transition: color 0.3s ease, text-decoration 0.3s ease;
+        }
+
+            .fact-container a:hover {
+                color: #0056b3;
+                text-decoration: underline;
+            }
+
+        .fact-card a {
+            padding: 10px;
+        }
+
+        #search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #search-box {
+            padding: 10px;
+            font-size: 16px;
+            width: 50%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #search-container {
+            margin-left: 1%;
+            margin-top: 15px;
+        }
+
+
+        #search-box {
+            width: 300px;
+            max-width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            #search-box:focus {
+                border-color: #004080;
+                box-shadow: 0 4px 8px rgba(0, 64, 128, 0.2);
+            }
+
+
+        #pdf-container a span {
+            background-color: red;
+            font-weight: bold;
+        }
+
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">  <span class="text">  Home </span>  </a>
+
+        </div>
+
+
+        <div class="crumb">
+            <a href="@Url.Action("BU", "Home")"> <span class="text">  Business Units </span> </a>
+
+        </div>
+
+        <div class="crumb">
+            <a href="@Url.Action("Manufacturing", "Home")"> <span class="text">  Manufacturing </span> </a>
+
+        </div>
+        <div class="crumb current">
+            <span class="text">SPOC Sustainability Plant Level Manufacturing</span>
+        </div>
+    </div>
+    <div id="search-container" style="position: relative; width: 300px; max-width: 100%; margin-left: 1%; margin-top: 15px;">
+        <input type="text" id="search-box" placeholder="Search SPOC-Sustainability PlantLevel... " onkeyup="searchPDFs()">
+        <span style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); font-size: 18px; color: #ccc;">
+            🔍
+        </span>
+    </div>
+
+    @*<div class="fact-container">
+            <div class="fact-card" id="document-container">
+                @if (ViewBag.Type4Doc != null)
+                {
+                    int index = 1;
+                    foreach (ESGLP.Models.DocumentDetails documentDetails in ViewBag.Type4Doc)
+                    {
+                        string fileUrl = Url.Content($"~/DocumentUploadPath/{documentDetails.FileName}");
+                        DateTime updatedOn = documentDetails.UpdatedOn ?? DateTime.MinValue;
+                        bool isNew = (DateTime.Now - updatedOn).TotalDays <= 15;
+                        <div class="document-item">
+                            <a href="@fileUrl" target="_blank" data-added-date="@updatedOn.ToString("yyyy-MM-dd")">
+                                @index. @documentDetails.DocTitle
+                                @if (isNew)
+                                {
+                                    <span class="new-label">New</span>
+                                }
+                            </a>
+                        </div>
+                        index++;
+                    }
+                }
+                else
+                {
+                    <p>No documents available.</p>
+                }
+            </div>
+        </div>*@
+
+    <div class="fact-container">
+        @if (ViewBag.Type3Doc != null)
+        {
+            int index = 1;
+            int count = 0;
+
+            foreach (ESGLP.Models.DocumentDetails documentDetails in ViewBag.Type3Doc)
+            {
+                // Start a new fact-card every 5 documents
+                if (count % 7 == 0)
+                {
+                    @:<div class="fact-card" id="document-container">
+                    }
+
+                    string fileUrl = Url.Content($"~/DocumentUploadPath/{documentDetails.FileName}");
+                    DateTime updatedOn = documentDetails.UpdatedOn ?? DateTime.MinValue;
+                    bool isNew = (DateTime.Now - updatedOn).TotalDays <= 15;
+
+                    <div class="document-item">
+                        <a href="@fileUrl" target="_blank" data-added-date="@updatedOn.ToString("yyyy-MM-dd")">
+                            @index. @documentDetails.DocTitle
+                            @if (isNew)
+                            {
+                                <span class="new-label">New</span>
+                            }
+                        </a>
+                    </div>
+
+                    index++;
+                    count++;
+
+                    // Close the fact-card after 5 documents
+                    if (count % 7 == 0)
+                    {
+                    @:</div>
+                }
+            }
+
+            // Ensure any remaining open fact-card divs are closed
+            if (count % 7 != 0)
+            {
+            @:</div>
+        }
+    }
+    else
+    {
+        <p>No documents available.</p>
+    }
+        </div>
+
+    </body>
+</html>
+<script>
+  
+    function searchPDFs() {
+        const searchValue = document.getElementById("search-box").value.toLowerCase();
+        const pdfLinks = document.querySelectorAll("#document-container a");
+
+        pdfLinks.forEach(link => {
+            const originalText = link.textContent.replace("New", "").trim(); // Remove "New" for accurate matching
+            const lowerText = originalText.toLowerCase();
+
+            // Reset link content before applying highlights or labels
+            link.innerHTML = originalText;
+
+            // Reapply "New" label if within 15 days
+            const addedDateStr = link.dataset.addedDate;
+            const addedDate = new Date(addedDateStr);
+            const currentDate = new Date();
+            const timeDiff = currentDate - addedDate;
+            const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
+
+            if (daysDiff <= 15) {
+                const newLabel = document.createElement('span');
+                newLabel.className = 'new-label';
+                newLabel.textContent = 'New';
+                link.appendChild(newLabel);
+            }
+
+            // Highlight search terms
+            if (searchValue && lowerText.includes(searchValue)) {
+                const startIndex = lowerText.indexOf(searchValue);
+                const endIndex = startIndex + searchValue.length;
+
+                const highlightedText =
+                    originalText.substring(0, startIndex) +
+                    `<span style="background-color: yellow;">` +
+                    originalText.substring(startIndex, endIndex) +
+                    `</span>` +
+                    originalText.substring(endIndex);
+
+                link.innerHTML = highlightedText;
+
+                if (daysDiff <= 15) {
+                    const newLabel = document.createElement('span');
+                    newLabel.className = 'new-label';
+                    newLabel.textContent = 'New';
+                    link.appendChild(newLabel);
+                }
+
+                link.style.display = "block";
+            } else if (!searchValue) {
+                // Show all items if the search is cleared
+                link.style.display = "block";
+            } else {
+                // Hide items that do not match the search
+                link.style.display = "none";
+            }
+        });
+    }
+
+    // Initial setup: apply "New" labels on page load
+    updateLabels();
+
+    // Attach search functionality to input
+    document.getElementById("search-box").addEventListener("input", searchPDFs);
+</script>
+
+
+
+
+
+

@@ -1,0 +1,849 @@
+﻿@model ESGLP.Models.VideoDetails
+@{
+    ViewBag.Title = "Upload Video";
+}
+<style>
+    .fact-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .fact-card {
+        background-color: #dfdfdf82;
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgb(0 0 0 / 29%);
+        transition: transform 0.3s ease;
+        width: 100%;
+    }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .fact-card p {
+            color: #000000;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+    @@media (min-width: 600px) {
+        .fact-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (min-width: 900px) {
+        .fact-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    #pdf-container a span {
+        background-color: red;
+        font-weight: bold;
+    }
+
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+
+<div class="breadcrumb1">
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Admin")">    <span class="text"> Admin page </span></a>
+    </div>
+    <div class="crumb current">
+        <span class="text">Upload Video</span>
+    </div>
+</div>
+
+
+<div class="fact-container">
+    <div class="fact-card" style="padding: 10px; border-radius: 20px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">
+        <h3 class="mb-4" style="font-weight: 600; color: #333; font-size: 28px;">Upload  Video</h3>
+
+        <div class="form-group row align-items-center">
+            <div class="col-md-8">
+                <div class="cards_card__z97R0 cards_dnd_inactive__pewJe m-0" id="fileUploadContainer"
+                     style="border: 2px dashed #0b6685; padding: 10px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                    <div class="cards_img_wrap__lEkTb cards_img_wrapon__QDm3w">
+                        <img src="~/Content/Icon/GIF/upload drag and drop.gif" width="80" alt="Select your files to upload" />
+                    </div>
+                    <div class="uploader_dragdrop_wrapper__EUEkt">
+                        <div class="uploader_dragdrop_inner__Lx6_F">
+                            <span class="uploader_display_desk__Py48n"
+                                  style="font-size: 16px; color: #0b6685; font-weight: 500;">Drag and drop your files here or click to</span>
+                        </div>
+                    </div>
+                    <div class="button-container" style="display: flex; justify-content: center; margin-top: 20px;">
+                        <button type="button" id="addFilesButton" class="buttons_btn__k25BR buttons_primary__Vxg9y buttons_lg__DFbOG"
+                                style="background-color: #0b6685; color: white; border-radius: 8px; padding: 6px 24px; border: none; font-weight: 600;">
+                            Add files
+                        </button>
+
+                    </div>
+                </div>
+                <input type="file" id="VideofileInput" name="Videofile" class="d-none" accept=".mp4, .mov, .avi" multiple onchange="validateFileType()" />
+            </div>
+        </div>
+
+        <div class="col-md-12 mt-4">
+            <table class="table table-bordered" id="fileTable">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>File Name</th>
+                        <th>File Size</th>
+                        <th>Video Tittle</th>
+                        <th>Video Type </th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group d-flex justify-content-end">
+                <button type="button" class="btn btn-primary upload-btn" id="submitButton"
+                        style="position: relative; overflow: hidden; background-color: #0b6685; color: white; padding: 6px 24px; font-size: 16px; border-radius: 12px; transition: all 0.3s ease;">
+                    Submit
+                </button>
+                @*<button type="button" class="btn btn-secondary ml-2" style="padding: 12px 24px; font-size: 16px; border-radius: 12px; border: 2px solid #ddd;">
+                        Reset
+                    </button>*@
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Upload Progress Popup -->
+<div id="uploadPopup" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.3); text-align: center;">
+    <h3>Uploading your file...</h3>
+    <svg width="100" height="100">
+        <circle cx="50" cy="50" r="40" stroke="#ddd" stroke-width="8" fill="none"></circle>
+        <circle id="progressCircle" cx="50" cy="50" r="40" stroke="#f56c42" stroke-width="8" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" transform="rotate(-90 50 50)"></circle>
+    </svg>
+    <h2 id="progressPercentage">0%</h2>
+    <p><strong>Uploaded</strong> <span id="uploadedSize">0 MB</span> of <span id="totalSize">0 MB</span></p>
+    <p>We are currently uploading your file.<br>Please wait!</p>
+</div>
+
+<div class="fact-container mt-3">
+    <div class="fact-card" style="padding: 30px; border-radius: 20px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 style="font-weight: 600; color: #333; font-size: 28px;">Saved ESGS Videos</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="deactivateAllFiles()" style="background-color: #0b6685; color: white; padding: 6px 12px; border-radius: 8px;">
+                Deactivated Files
+            </button>
+        </div>
+        <div class="col-md-12">
+            <table class="table table-striped table-bordered display" id="savedFilesTable">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">Sr No</th>
+                        <th style="width: 20%;">File Name</th>
+                        <th style="width: 10%;">File Size</th>
+                        <th style="width: 16%;">Video Title</th>
+                        <th style="width: 14%;">Video Type</th>
+                        <th style="width: 10%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="videoTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmationModalLabel">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to <span id="actionType"></span> this file?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="closeModal">Cancel</button>
+                <button type="button" id="confirmActionButton" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="inactiveFilesModal" tabindex="-1" role="dialog" aria-labelledby="inactiveFilesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="inactiveFilesModalLabel">Inactive Files</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table id="inactiveFilesTable" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>File Name</th>
+                            <th>File Size</th>
+                            <th>Video Title</th>
+                            <th>Video Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inactiveFilesTablebody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="closeModalButton">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<link href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        loadActiveVideos();
+
+        $('#closeModalButton').on('click', function () {
+            $('#inactiveFilesModal').modal('hide');
+        });
+
+        $('.close').on('click', function () {
+            $('#inactiveFilesModal').modal('hide');
+        });
+
+
+        $('#closeModal').on('click', function () {
+            $('#confirmationModal').modal('hide');
+        });
+
+        $('.close').on('click', function () {
+            $('#confirmationModal').modal('hide');
+        });
+
+
+    });
+
+    function showConfirmationModal(action, Id, row) {
+        selectedId = Id;
+        currentAction = action;
+
+        const actionTypeElement = document.getElementById("actionType");
+        const confirmActionButton = document.getElementById("confirmActionButton");
+
+        if (action === "delete") {
+            actionTypeElement.textContent = "deactive";
+            confirmActionButton.classList.remove("btn-secondary");
+            confirmActionButton.classList.add("btn-danger");
+        } else if (action === "archive") {
+            actionTypeElement.textContent = "archive";
+            confirmActionButton.classList.remove("btn-danger");
+            confirmActionButton.classList.add("btn-secondary");
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById("confirmationModal"));
+        modal.show();
+
+        confirmActionButton.onclick = function () {
+            if (currentAction === "delete") {
+                deleteFile(selectedId, row);
+            } else if (currentAction === "archive") {
+                archiveFile(selectedId, row);
+            }
+            modal.hide();
+        };
+    }
+
+    function validateFileType() {
+        const VideofileInput = document.getElementById("VideofileInput");
+        const file = VideofileInput.files[0];
+        const validVideoTypes = [
+            "video/mp4",
+            "video/avi",
+            "video/mov",
+            "video/mpeg",
+            "video/quicktime"
+        ];
+
+        if (file && !validVideoTypes.includes(file.type)) {
+            toastr.warning("Please upload a valid video file (MP4, AVI, MOV, etc.).", {
+                closeButton: true,
+                progressBar: true
+            });
+            VideofileInput.value = "";
+        }
+    }
+
+    var VideoCategories = @Html.Raw(Json.Encode(ViewBag.VideoCategory));
+
+    $(document).ready(function () {
+
+        let fileList = [];
+
+        $("#addFilesButton").click(function () {
+            debugger;
+            $("#VideofileInput").click();
+        });
+
+        $("#VideofileInput").change(function () {
+            debugger;
+            let files = this.files;
+            for (let i = 0; i < files.length; i++) {
+                let file = files[i];
+
+                if (fileList.some(f => f.name === file.name)) {
+                    alert(file.name + " is already added.");
+                    continue;
+                }
+
+                fileList.push(file);
+                displayFiles();
+            }
+        });
+
+        function displayFiles() {
+            debugger;
+            let tableBody = $("#fileTable tbody");
+            tableBody.empty();
+
+            if (fileList.length === 0) {
+                tableBody.append(`<tr><td colspan="6" class="text-center">No files selected</td></tr>`);
+                return;
+            }
+
+            fileList.forEach((file, index) => {
+                let fileSize = (file.size / 1024).toFixed(2) + " KB";
+                let dropdownOptions = VideoCategories.map(cat => `<option value="${cat.CategoryName}">${cat.CategoryName}</option>`).join("");
+
+                tableBody.append(`
+               <tr>
+                   <td>${index + 1}</td>
+                   <td>${file.name}</td>
+                   <td>${fileSize}</td>
+                   <td><input type="text" class="form-control VideoTitle" placeholder="Enter title"></td>
+                   <td>
+                       <select class="form-control  VideoType">
+                           <option value="">Select Video Type</option>
+                           ${dropdownOptions}
+                       </select>
+                   </td>
+                   <td>
+                       <button class="btn btn-danger btn-sm removeFile" data-index="${index}">Remove</button>
+                   </td>
+               </tr>
+           `);
+            });
+
+            $(".removeFile").click(function () {
+                let index = $(this).data("index");
+                fileList.splice(index, 1);
+                displayFiles();
+            });
+        }
+        const dropContainer = $('#fileUploadContainer');
+        dropContainer.on('dragover', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropContainer.addClass('cards_dnd_active__pewJe');
+        });
+
+        dropContainer.on('dragleave', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropContainer.removeClass('cards_dnd_active__pewJe');
+        });
+
+        dropContainer.on('drop', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropContainer.removeClass('cards_dnd_active__pewJe');
+            const files = e.originalEvent.dataTransfer.files;
+            $('#file').prop('files', files);
+            const fileName = files[0]?.name || "No file selected";
+            $('#fileUploadContainer .uploader_display_desk__Py48n').text(`Selected File: ${fileName}`);
+        });
+
+        $("#submitButton").click(function () {
+
+            var formData = new FormData();
+
+            var files = $("#VideofileInput")[0].files;
+
+            if (files.length === 0) {
+                toastr.warning('Please upload at least one file.');
+                return;
+            }
+
+            let isValid = true;
+
+            const tableBody = $("#fileTable tbody");
+
+            tableBody.find("tr").each(function () {
+                const videoTitle = $(this).find(".VideoTitle").val().trim();
+                const videoType = $(this).find(".VideoType").val().trim();
+
+                if (!videoTitle) {
+                    toastr.warning('Please enter the Video Title ');
+                    isValid = false;
+                    return false;
+                }
+
+                if (!videoType) {
+                    toastr.warning('Please select the Video Type ');
+                    isValid = false;
+                    return false;
+                }
+
+            });
+
+            if (!isValid) {
+                return;
+            }
+
+            var tableData = [];
+            $("#fileTable tbody tr").each(function () {
+                var rowData = {
+                    fileName: $(this).find("td").eq(1).text(),
+                    fileSize: $(this).find("td").eq(2).text(),
+                    VideoTitle: $(this).find(".VideoTitle").val(),
+                    VideoType: $(this).find(".VideoType").val()
+                };
+                tableData.push(rowData);
+            });
+
+            for (var i = 0; i < files.length; i++) {
+                formData.append("Videofile", files[i]);
+            }
+
+     formData.append("tableData", JSON.stringify(tableData));
+            $.ajax({
+                url: '@Url.Action("UploadVideoDetails", "Admin")',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                xhr: function () {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function (evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = Math.round((evt.loaded / evt.total) * 100);
+                            var uploadedMB = (evt.loaded / (1024 * 1024)).toFixed(2);
+                            var totalMB = (evt.total / (1024 * 1024)).toFixed(2);
+                            var progressValue = (251.2 * (1 - percentComplete / 100));
+
+                            $("#progressCircle").css("stroke-dashoffset", progressValue);
+                            $("#progressPercentage").text(percentComplete + "%");
+                            $("#uploadedSize").text(uploadedMB + " MB");
+                            $("#totalSize").text(totalMB + " MB");
+                        }
+                    }, false);
+                    return xhr;
+                },
+                beforeSend: function () {
+                    $("#uploadPopup").show();
+                },
+                success: function (response) {
+                    debugger;
+                    if (response.success) {
+                        toastr.success(response.message);
+
+                        let tableBody = $("#fileTable tbody");
+                        tableBody.empty();
+                        $("#fileInput").val("");
+                        $("#VideofileInput").val("");
+                        fileList = [];
+                        loadActiveVideos();
+
+                    } else {
+                        toastr.error(response.message);
+                        loadActiveVideos();
+                    }
+                },
+                error: function (xhr, status, error) {
+                    toastr.error("Error: " + error);
+                    loadActiveVideos();
+                },
+                complete: function () {
+                    $("#uploadPopup").hide();
+                }
+            });
+
+        });
+    });
+
+    function deleteFile(Id, row) {
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("DeleteVideoMasterDetails", "Admin")',
+            data: JSON.stringify({ Id: Id }),
+            contentType: "application/json; charset=utf-8",
+            success: function (response) {
+                debugger;
+                if (response.success) {
+                    toastr.success(response.message);
+                    $(row).closest("tr").remove();
+                    loadActiveVideos();
+
+                } else {
+                    toastr.warning(response.message);
+                    loadActiveVideos();
+
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error deleting file:', error);
+                console.error('Status:', status);
+                console.error('Response:', xhr.responseText);
+                toastr.error('An error occurred while deleting the file.');
+                loadActiveVideos();
+
+            }
+        });
+    }
+
+    function showinactiveFilesModal() {
+        $('#inactiveFilesModal').modal('show');
+    }
+
+    function deactivateAllFiles() {
+
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetDeactiveVideo", "Admin")',
+            type: 'GET',
+            success: function (response) {
+                debugger;
+                console.log(response);
+                //$(row).closest("tr").remove();
+
+                debugger;
+                if (response && response.length > 0) {
+                    debugger;
+                    const tbody = $('#inactiveFilesTable tbody');
+                    tbody.empty();
+
+                    response.forEach((file, index) => {
+
+                        const row = `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${file.FileName}</td>
+                            <td>${file.FileSize}</td>
+                            <td>${file.VideoTitle}</td>
+                            <td>${file.VideoType}</td>
+                         <td>
+                        <button
+                            onclick="revertFile('${file.Id}')"
+                            class="revert-button"
+                        >Revert</button>
+                    </td>
+                      </tr>
+                    `;
+
+                        tbody.append(row);
+                    });
+
+                    $('#inactiveFilesModal').modal('show');
+
+                    loadActiveVideos();
+
+                }
+                else {
+                    const tbody = $('#inactiveFilesTable tbody');
+                    tbody.empty();
+                    /*  toastr.warning('No inactive files found.');*/
+                    $('#inactiveFilesModal').modal('show');
+
+                    $('#inactiveFilesTablebody').append(`<tr><td colspan="6" class="text-center">No active videos found.</td></tr>`);
+
+
+                    loadActiveVideos();
+
+                }
+            },
+
+            error: function (xhr, status, error) {
+                console.log(xhr, status, error);
+                toastr.error('Failed to fetch inactive files. Please try again.');
+
+                loadActiveVideos();
+
+            }
+
+        });
+    }
+
+    function revertFile(Id) {
+        debugger
+        console.log(Id)
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("RevertVideo", "Admin")',
+            data: { Id: Id },
+            success: function (response) {
+                console.log(response);
+                if (response.success) {
+                    toastr.success(response.message);
+                  //  $(row).closest("tr").remove();
+                    loadActiveVideos();
+                    deactivateAllFiles();
+                    ClosetiveFilesModal();
+
+                } else {
+                    toastr.warning(response.message);
+                    loadActiveVideos();
+                    deactivateAllFiles();
+                    ClosetiveFilesModal();
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error Revert file:', error);
+                toastr.error('An error occurred while Reverting the file.');
+                loadActiveVideos();
+                deactivateAllFiles();
+                ClosetiveFilesModal();
+
+
+            }
+        });
+    }
+   function loadActiveVideos() {
+    $.ajax({
+        url: '@Url.Action("GetallVideo", "Admin")',
+        type: 'GET',
+        success: function (data) {
+            let table = $('#savedFilesTable').DataTable();
+
+
+            if ($.fn.DataTable.isDataTable('#savedFilesTable')) {
+                table.clear().destroy();
+            }
+
+            $('#videoTableBody').empty();
+
+            if (data && data.length > 0) {
+                let tableData = '';
+
+                data.forEach(function (item, index) {
+                    tableData += `
+                    <tr data-id="${item.Id}">
+                        <td>${index + 1}</td>
+
+                        <td>${item.FileName}</td>
+                        <td>${item.FileSize}</td>
+                        <td class="video-title">${item.VideoTitle}</td>
+                        <td class="video-type">${item.VideoType}</td>
+                        <td>
+                            <button type="button"
+                              class="btn btn-warning btn-sm edit-btn"
+                              data-id="${item.Id}"
+                              style="padding: 6px 12px; border-radius: 8px;">
+                              <i class="fa fa-pencil-alt"></i>
+                            </button>
+
+                           <button type="button"
+                                   class="btn btn-danger btn-sm deactivate-button"
+                                   onclick="downloadVideo('${item.FileName}')"
+                                   style="padding: 6px 12px; border-radius: 8px;">
+                                <i class="fa fa-download"></i>
+                           </button>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm deactivate-button"
+                                    onclick="showConfirmationModal('delete', ${item.Id})"
+                                    style="padding: 6px 12px; border-radius: 8px;">
+                                Deactivate
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                });
+
+                $('#videoTableBody').append(tableData);
+
+
+                $('.edit-btn').on('click', function () {
+                    let row = $(this).closest('tr');
+                    let itemId = row.data('id');
+
+                    //let newitemid=
+                    let videoTitle = row.find('.video-title').text().trim();
+                    let videoType = row.find('.video-type').text().trim();
+
+
+                    // Replace text with input fields
+                    row.find('.video-title').html(`<input type="text" class="form-control video-title-input" value="${videoTitle}">`);
+
+                    //Replace text with dropdown menu
+                    const optionsHtml = VideoCategories.map(cat =>`<option value="${cat.CategoryName}">${cat.CategoryName}</option>`).join('');
+
+                    row.find('.video-type').html(`
+                                 <select class="form-control docType">
+                                 <option value="">${videoType}</option>
+                             ${optionsHtml}
+                               </select>
+                                 `);
+
+
+                    row.find('.edit-btn').replaceWith(`
+                                <div style="display: inline-block;">
+                                <button type="button"
+                                    class="btn btn-success btn-sm save-btn"
+                                    data-id="${itemId}"
+                                    style="padding: 6px 12px; border-radius: 8px;">
+                                    <i class="fa fa-save"></i>
+                                </button>
+
+                                <button type="button"
+                                    class="btn btn-secondary btn-sm cancel-btn"
+                                    style="padding:6px 12px; border-radius: 8px;">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                                 </div>
+                     `);
+
+                    row.find('.deactivate-button').remove();
+                    row.find('.download-btn').remove();
+
+                    $('.cancel-btn').on('click', function () {
+                        loadActiveVideos();
+                        row.find('.deactivate-button').add();
+                        row.find('.download-btn').add();
+                    });
+
+                    $('.save-btn').on('click', function () {
+                        var row = $(this).closest('tr'); // Ensure 'row' is defined
+                        let itemId = row.data('id');
+                        var updatedTitle = row.find('.video-title-input').val();
+                        var updatedType = row.find('.docType').val();
+
+                        console.log("function called ", updatedTitle, updatedType, itemId);
+
+                        $.ajax({
+                            url: '@Url.Action("UpdateVideoDetails", "Admin")',
+                            type: 'POST',
+                            data: {
+                                Id: itemId,
+                                VideoTitle: updatedTitle,
+                                VideoType: updatedType
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    toastr.success(response.message);
+                                    loadActiveVideos();
+                                    $("#fileTable tbody").empty();
+                                } else {
+                                    toastr.error(response.message);
+                                    loadActiveVideos();
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                toastr.error("Error: " + error);
+                                loadActiveVideos();
+                            }
+                        });
+                        row.find('.deactivate-button').add();
+                        row.find('.download-btn').add();
+
+                    });
+                });
+                initializeDataTable1('#savedFilesTable');
+            } else {
+                $('#videoTableBody').append(`<tr><td colspan="6" class="text-center">No active videos found.</td></tr>`);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log('Error fetching data: ' + error);
+            toastr.error('Failed to load active videos.');
+        }
+    });
+}
+
+function initializeDataTable1(tableId) {
+    $(tableId).DataTable({
+        autoFill: true,
+        paging: true,
+        searching: true,
+        pageLength: 10,
+        order: [[0, "desc"]],
+    });
+}
+
+    function ClosetiveFilesModal() {
+
+        $('#inactiveFilesModal').modal('hide');
+    }
+
+    function downloadVideo(fileName) {
+        $.ajax({
+            url: '@Url.Action("Download", "Admin")',
+            type: 'POST',
+            data: {
+                fileName: fileName
+            },
+            success: function (response) {
+
+            },
+            error: function (xhr, status, error) {
+                toastr.error("Error: " + error);
+            }
+        });
+    }
+
+
+
+
+
+</script>

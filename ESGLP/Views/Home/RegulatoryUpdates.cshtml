@@ -1,0 +1,428 @@
+﻿@using System.Configuration;
+@{
+    ViewBag.Title = "Regulatory Updates";
+}
+<link href="~/dflip/css/dflip.min.css" rel="stylesheet" />
+<link href="~/dflip/css/themify-icons.min.css" rel="stylesheet" />
+<style>
+    .fact-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 0px;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .fact-card {
+        background-color: #fefeff87;
+        padding: 0px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        max-width: 100%;
+        margin: 10px;
+    }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .fact-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    .fact-container a {
+        display: block;
+        color: #000000;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 0;
+        border: none;
+        transition: color 0.3s ease, text-decoration 0.3s ease;
+    }
+
+        .fact-container a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+    .fact-card a {
+        padding: 10px;
+    }
+
+    #search-container {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    #search-box {
+        padding: 10px;
+        font-size: 16px;
+        width: 50%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    #search-container {
+        margin-left: 1%;
+        margin-top: 15px;
+    }
+
+
+    #search-box {
+        width: 300px;
+        max-width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        #search-box:focus {
+            border-color: #004080;
+            box-shadow: 0 4px 8px rgba(0, 64, 128, 0.2);
+        }
+
+
+    #pdf-container a span {
+        background-color: red;
+        font-weight: bold;
+    }
+
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+
+    .thumb-card {
+        position: relative;
+        width: 200px;
+        min-height: 120px;
+        margin: 10px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        box-sizing: border-box;
+        transition: opacity 0.3s ease-in;
+        background-color: #f9f9f9;
+        overflow: hidden;
+    }
+
+        .thumb-card.show {
+            opacity: 1;
+        }
+
+    .hover-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        text-align: center;
+        font-size: 12px;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+
+    .pdf-name {
+        margin-top: 50px;
+        font-size: 14px;
+        word-wrap: break-word;
+        white-space: normal;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-height: 3.6em; /* roughly 2 lines */
+        line-height: 1.8em;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #ededed6e;
+        margin-top: 10px;
+        border-radius: 20px;
+    }
+
+    .df-container .loading-info {
+        position: absolute;
+        top: 100%;
+        margin-top: 20px;
+        margin-left: 5px;
+        padding: 6px 20px;
+        background-color: rgba(0, 0, 0, 0.3);
+        font-style: italic;
+        border-radius: 5px;
+        font-size: 11px;
+        max-height: 100% !important;
+        color: #fff;
+        max-width: 100% !important;
+        transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+        -ms-transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        left: 50%;
+        opacity: .7;
+        transition: .3s top ease;
+        -webkit-transition: .3s top ease;
+    }
+</style>
+
+<div class="breadcrumb1">
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Home")">
+            <span class="text">Home</span>
+        </a>
+    </div>
+    <div class="crumb current">
+        <span class="text">Regulatory Updates</span>
+    </div>
+</div>
+
+<div id="search-container" style="position: relative; width: 300px; max-width: 100%; margin-left: 1%; margin-top: 15px;">
+        <input type="text" id="search-box" placeholder="Search Regulatory Updates..." onkeyup="searchPDFs()">
+        <span style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); font-size: 18px; color: #ccc;">
+            🔍
+        </span>
+    </div>
+
+<div class="fact-container">
+    @if (ViewBag.Type3Doc != null)
+    {
+        int index = 1;
+        int count = 0;
+
+        foreach (ESGLP.Models.DocumentDetails documentDetails in ViewBag.Type3Doc)
+        {
+            if (count % 7 == 0)
+            {
+                @:<div class="fact-card" id="pdf-container">
+                }
+
+                string fileUrl = Url.Content($"~/DocumentUploadPath/{documentDetails.FileName}");
+                DateTime updatedOn = documentDetails.UpdatedOn ?? DateTime.MinValue;
+                bool isNew = (DateTime.Now - updatedOn).TotalDays <= 15;
+
+                @*<a href="javascript:void(0);" onclick="(openDFlipModal('@Url.Content(fileUrl)', '@documentDetails.DocTitle'))" data-added-date="@updatedOn.ToString("yyyy-MM-dd")">
+                        @index. @documentDetails.DocTitle
+                        @if (isNew)
+                        {
+                            <span class="new-label">New</span>
+                        }
+                    </a>*@
+
+                <a href="@fileUrl" target="_blank" data-added-date="@updatedOn.ToString("yyyy-MM-dd")">
+                    @index. @documentDetails.DocTitle
+                    @if (isNew)
+                    {
+                        <span class="new-label">New</span>
+                    }
+                </a>
+
+                index++;
+                count++;
+
+                if (count % 7 == 0)
+                {
+                @:</div>
+            }
+        }
+
+
+    }
+    else
+    {
+        <p>No documents available.</p>
+    }
+</div>
+    
+<!--<div class="row">-->
+    <!-- Thumbnails Grid -->
+    <!--<div id="thumbContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">-->
+        <!-- Uploaded thumbnails will appear here -->
+    <!--</div>
+</div>-->
+
+<script src="~/dflip/js/libs/jquery.min.js"></script>
+<script src="~/dflip/js/dflip.min.js"></script>
+<script>
+        @*$(document).ready(function () {
+            var documents = @Html.Raw(Json.Encode(ViewBag.Type3Doc));
+
+            const thumbContainer = document.getElementById("thumbContainer");
+
+            documents.forEach(function (doc) {
+               // console.log("FileName: " + doc.FileName + ", DocumentURL: " + doc.DocumentURL);
+
+
+                const card = document.createElement("div");
+                card.className = "thumb-card _df_thumb cursor-pointer";
+
+                var mainURL = @Url.Content($"~/DocumentUploadPath/")+doc.FileName;
+                // Store the original PDF URL
+                card.setAttribute("source", mainURL);
+
+                // Fade-in animation
+                setTimeout(() => card.classList.add("show"), 10);
+
+                // Hover overlay
+                //const overlay = document.createElement("div");
+                //overlay.className = "hover-overlay";
+                //overlay.innerText = "Click to Open PDF";
+                //card.appendChild(overlay);
+
+                // PDF name with wrapping and tooltip
+                const label = document.createElement("div");
+                label.className = "pdf-name";
+                label.title = doc.DocTitle; // Full title on hover
+                label.innerText = doc.DocTitle;
+                card.appendChild(label);
+
+                // Click event to fetch PDF via proxy
+                card.addEventListener("click", () => {
+                    const originalUrl = card.getAttribute("source");
+                    const proxyBaseUrl = '@Url.Action("ProxyPdf", "Home")';
+                    const proxyURL = `${proxyBaseUrl}?url=${encodeURIComponent(originalUrl)}`;
+                    //debugger;
+                    //$.ajax({
+                    //    url: proxyURL,
+                    //    method: 'GET',
+                    //    xhrFields: {
+                    //        responseType: 'blob'
+                    //    },
+                    //    success: function (data) {
+                    //        const blobUrl = URL.createObjectURL(data);
+                    //        window.open(blobUrl, '_blank');
+                    //    },
+                    //    error: function (xhr, status, error) {
+                    //        console.error("AJAX error:", error);
+                    //    }
+                    //});
+                });
+
+                // Append the card to the container
+                thumbContainer.appendChild(card);
+
+
+            });
+
+
+
+        });*@
+
+
+
+
+    function openDFlipModal(pdfUrl, title) {
+        // Create a temporary anchor with .dflip-link
+        var a = document.createElement('a');
+        a.href = pdfUrl;
+        a.className = '_df_thumb';
+        a.setAttribute('source', pdfUrl)
+        a.setAttribute('data-title', title || '');
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { document.body.removeChild(a); }, 1000);
+    }
+
+
+
+        function searchPDFs() {
+            const searchValue = document.getElementById("search-box").value.toLowerCase();
+            const pdfLinks = document.querySelectorAll("#pdf-container a");
+
+            pdfLinks.forEach(link => {
+                const originalText = link.textContent.replace("New", "").trim();
+                const lowerText = originalText.toLowerCase();
+
+                // Reset link content before applying highlights or labels
+                link.innerHTML = originalText;
+
+                // Reapply "New" label if within 15 days
+                const addedDateStr = link.dataset.addedDate;
+                const addedDate = new Date(addedDateStr);
+                const currentDate = new Date();
+                const timeDiff = currentDate - addedDate;
+                const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
+
+                if (daysDiff <= 15) {
+                    const newLabel = document.createElement('span');
+                    newLabel.className = 'new-label';
+                    newLabel.textContent = 'New';
+                    link.appendChild(newLabel);
+                }
+
+                // Highlight search terms
+                if (searchValue && lowerText.includes(searchValue)) {
+                    const startIndex = lowerText.indexOf(searchValue);
+                    const endIndex = startIndex + searchValue.length;
+
+                    const highlightedText =
+                        originalText.substring(0, startIndex) +
+                        `<span style="background-color: yellow;">` +
+                        originalText.substring(startIndex, endIndex) +
+                        `</span>` +
+                        originalText.substring(endIndex);
+
+                    link.innerHTML = highlightedText;
+
+                    if (daysDiff <= 15) {
+                        const newLabel = document.createElement('span');
+                        newLabel.className = 'new-label';
+                        newLabel.textContent = 'New';
+                        link.appendChild(newLabel);
+                    }
+
+                    link.style.display = "block";
+                } else if (!searchValue) {
+                    // Show all items if the search is cleared
+                    link.style.display = "block";
+                } else {
+                    // Hide items that do not match the search
+                    link.style.display = "none";
+                }
+            });
+        }
+
+        //updateLabels();
+
+
+
+        document.getElementById("search-box").addEventListener("input", searchPDFs);
+</script>

@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "Achivers";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+<body>
+    <!--<div class="header">
+        <div></div>-->
+    <!-- Empty div for spacing -->
+    <!--<div class="header-title">
+            <a href="@Url.Action("Index", "Home")"> Home </a> >>
+            Achivers
+        </div>
+        <a href="@Url.Action("Index", "Home")" class="back-button" style="color:#fff">Back</a>
+    </div>-->
+
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Sustainability Across Suzlon Group</span>
+        </div>
+    </div>
+
+
+    <div class="grid" id="dynamicGrid"></div>
+
+    <script>
+       const gridData = [
+           {
+               icon: '@Url.Content("~/Content/Icon/GIF/Dividens.gif")',
+               label: 'SEMA', link: '@Url.Action("SEMA", "Home")',
+               isTargetBlank: false,
+               startDate: '@ViewBag.AcrossSuzlonGroupMaxDate1'
+           },
+
+           {
+               icon: '@Url.Content("~/Content/Icon/GIF/target_12756215.gif")',
+               label: 'Goals & Commitments',
+               link: '@Url.Action("GoalsCommitments", "Home")',
+               isTargetBlank: false,
+               startDate: '@ViewBag.AcrossSuzlonGroupMaxDate2'
+           },
+           {
+               icon: '@Url.Content("~/Content/Icon/GIF/web-structure_14447638.gif")',
+               label: 'Framework',
+               link: '@Url.Action("Framework", "Home")',
+               isTargetBlank: false,
+               startDate: '@ViewBag.AcrossSuzlonGroupMaxDate3'
+           },
+           ];
+
+
+
+        const gridContainer = document.getElementById('dynamicGrid');
+        const currentDate = new Date();
+
+        gridData.forEach(item => {
+
+            const linkElement = document.createElement('a');
+            linkElement.href = item.link;
+            linkElement.classList.add('grid-item');
+
+            const iconElement = document.createElement('img');
+            iconElement.src = item.icon;
+
+            const labelElement = document.createElement('p');
+            labelElement.textContent = item.label;
+            debugger;
+            // Calculate if the "New" label should be displayed
+            const startDate = new Date(item.startDate);
+            const timeDifference = currentDate - startDate;
+            const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+            // Add "New" label if within 15 days
+            if (daysDifference >= 0 && daysDifference <= 15) {
+                const newLabelElement = document.createElement('span');
+                newLabelElement.textContent = 'New';
+                newLabelElement.classList.add('new-label');
+                labelElement.appendChild(newLabelElement);
+            }
+
+            linkElement.appendChild(iconElement);
+            linkElement.appendChild(labelElement);
+            gridContainer.appendChild(linkElement);
+        });
+
+
+
+
+    </script>
+</body>
+</html>

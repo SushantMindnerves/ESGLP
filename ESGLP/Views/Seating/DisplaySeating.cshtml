@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive UI Layout with Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #c8d9f1);
+            margin: 0;
+            padding-top: 70px;
+        }
+
+        .search-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 70px;
+        }
+
+        .search-bar input {
+            width: 60%;
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .search-bar input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border-top: 4px solid transparent;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border-top-color: #007bff;
+        }
+
+        .grid-item i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #007bff;
+        }
+
+        .grid-item p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .grid-item:nth-child(odd) {
+            background-color: #fdfdfd;
+        }
+
+        .grid-item:nth-child(even) {
+            background-color: #f7faff;
+        }
+
+        .grid-item a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    @*<div class="search-bar">
+        <input type="text" placeholder="Search">
+    </div>*@
+    <div class="grid" id="dynamicGrid"></div>
+
+    <script>
+        const gridData = [
+            { icon: 'fas fa-calendar-alt', label: 'Training Calendar', link: 'training-calendar.html' },
+            { icon: 'fas fa-video', label: 'Recorded Sessions', link: 'recorded-sessions.html' },
+            { icon: 'fas fa-file-alt', label: 'Management Documentation', link: 'management-documentation.html' },
+            { icon: 'fas fa-balance-scale', label: 'ESG Policies', link: 'esg-policies.html' },
+            { icon: 'fas fa-gavel', label: 'ESG Guidelines and Regulations', link: 'esg-guidelines.html' },
+            { icon: 'fas fa-sync-alt', label: 'Updates', link: 'updates.html' },
+            { icon: 'fas fa-headset', label: 'ESG Helpdesk', link: 'esg-helpdesk.html' },
+            { icon: 'fas fa-clipboard', label: 'Minutes of Meeting', link: 'minutes-of-meeting.html' }
+        ];
+
+        const gridContainer = document.getElementById('dynamicGrid');
+
+        gridData.forEach(item => {
+            const gridItem = document.createElement('div');
+            gridItem.classList.add('grid-item');
+
+            // Create an anchor element to wrap the grid item content
+            const linkElement = document.createElement('a');
+            linkElement.href = item.link;
+
+            const iconElement = document.createElement('i');
+            iconElement.className = item.icon;
+
+            const labelElement = document.createElement('p');
+            labelElement.textContent = item.label;
+
+            // Append the icon and label inside the anchor
+            linkElement.appendChild(iconElement);
+            linkElement.appendChild(labelElement);
+
+            // Append the anchor to the grid item
+            gridItem.appendChild(linkElement);
+
+            gridContainer.appendChild(gridItem);
+        });
+
+    </script>
+</body>
+</html>

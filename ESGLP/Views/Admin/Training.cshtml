@@ -1,0 +1,702 @@
+﻿@model ESGLP.Models.TrainingDetail
+@{
+    ViewBag.Title = "Training";
+}
+<style>
+    .Training-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 21px;
+        padding: 9px;
+        max-width: 100%;
+        margin: 12px auto;
+    }
+
+    .Training-card {
+        background-color: #dfdfdf82;
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgb(0 0 0 / 29%);
+        transition: transform 0.3s ease;
+        width: 100%;
+    }
+
+        .Training-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .Training-card p {
+            color: #000000;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+    @@media (min-width: 600px) {
+        .Training-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (min-width: 900px) {
+        .Training-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    #qrCodeModal.modal {
+        position: fixed;
+        z-index: 1050;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.36);
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #qrCodeModal .modal-dialog {
+        max-width: 340px;
+        margin: auto;
+    }
+
+    #qrCodeModal .modal-content {
+        border-radius: 15px;
+    }
+
+    #qrCodeModal .modal-header {
+        border-bottom: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    #downloadQrFaBtn {
+        font-size: 1.4rem;
+        color: #117a8b;
+        background: none;
+        border: none;
+        outline: none;
+        cursor: pointer;
+    }
+
+        #downloadQrFaBtn:hover {
+            color: #007bff;
+        }
+
+    .close {
+        font-size: 1.6rem !important;
+        color: #333 !important;
+        background: none;
+        border: none;
+        outline: none;
+    }
+
+        .close:hover {
+            color: #d9534f !important;
+        }
+</style>
+
+<!-- FontAwesome for download icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<div class="breadcrumb1">
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Home")"><span class="text">Home</span></a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Admin")"><span class="text">Admin page</span></a>
+    </div>
+    <div class="crumb current">
+        <span class="text">Training</span>
+    </div>
+</div>
+
+<div class="Training-container">
+    <div class="Training-card" style="padding: 10px; border-radius: 20px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">
+        <h3 class="mb-4" style="font-weight: 600; color: #333; font-size: 28px;">Training</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="TrainingName">Training Name</label>
+                    @Html.TextBoxFor(m => m.TrainingName, new { @id = "TrainingName", @class = "form-control", @autocomplete = "off", placeholder = "Please Enter the Training Name", @style = "height: 52px;max-width: 593px; " })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="TrainingDate">Training Date</label>
+                    <div class="input-group">
+                        @Html.TextBoxFor(m => m.TrainingDate, new { @id = "TrainingDate", @class = "form-control", @autocomplete = "off", placeholder = "Please Select Training Date", @style = "height: 52px;max-width: 593px; ", @disabled = true })
+                        <span class="input-group-text" style="background: #fff; cursor:pointer;" id="datepicker-icon">
+                            <i class="bi bi-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top:20px">
+            <div class="col-md-12">
+                <div class="form-group d-flex justify-content-end">
+                    <button type="button" class="btn btn-primary upload-btn submit-btn" id="submitTrainingButton">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fact-container mt-3">
+    <div class="fact-card" style="padding: 30px; border-radius: 20px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">
+        <div class="col-md-12">
+            <table id="trainingDetailsTable" class="table table-bordered" style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="display:none;">ID</th>
+                        <th style="text-align:center;">Training Name</th>
+                        <th style="text-align:center;">Training Date</th>
+                        <th style="text-align:center;">QR Code</th>
+                        <th style="text-align:center;">List of attendees</th>
+                        <th style="text-align:center;">Sent Mail to all attendees</th>
+                        <th style="text-align:center;">Certificate Provided/Total Attendees</th>
+                        <th style="text-align:center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<style>
+    #trainingDetailsTable th, #trainingDetailsTable td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+</style>
+
+<!-- QR Code Modal -->
+<div id="qrCodeModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="padding: 25px; border-radius: 15px;">
+            <div class="modal-header" style="border-bottom:none;">
+                <h5 class="modal-title">Scan QR Code</h5>
+                <div class="header-actions">
+                    <button type="button" class="btn btn-link" id="downloadQrFaBtn" title="Download QR">
+                        <i class="fa fa-download"></i>
+                    </button>
+                    <button type="button" class="close" id="closeQrModal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body text-center">
+                <img id="qrCodeModalImg" src="" alt="QR Code" style="width:200px; margin-bottom: 20px;" />
+                <br />
+                <button class="btn btn-success" id="qrScanBtn">Open In Windows</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="attendanceListModal" tabindex="-1" role="dialog" aria-labelledby="attendanceListModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="attendanceListModalLabel">Attendance List</h5>
+                <div>
+                    @*<button type="button" class="btn btn-link btn-download-attendance-list" aria-label="Download attendance list">
+                        <i class="fa fa-download"></i>
+                    </button>*@
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="close btn-download-attendance-list" aria-label="Download attendance list" style="
+                    font-size: 20px !important;
+                    color: teal !important;
+                    opacity: 1 !important;
+                ">
+                        <i class="fa fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <!-- Scrollable wrapper for the table -->
+                <div style="max-height:400px; overflow-y:auto;">
+                    <table id="attendanceList" class="table table-bordered" style="text-align:center;">
+                        <thead>
+                            <tr>
+                                <th style="display:none;">Sr.No</th>
+                                <th style="text-align:center;">Training Name</th>
+                                <th style="text-align:center;">Training Date</th>
+                                <th style="text-align:center;">Employee </th>
+                                <th style="text-align:center;">Certificate</th>
+                                <th style="text-align:center;">Download Certificate</th>
+                                <th style="text-align:center;">Send Mail</th>
+                                <th style="text-align:center;">Certificate Provided Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Bootstrap JS (must come after jQuery) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#TrainingDate").datepicker({
+            dateFormat: "dd-MM-yy",
+            changeMonth: true,
+            changeYear: true,
+            showButtonPanel: true
+        });
+
+        $("#datepicker-icon, #TrainingDate").click(function () {
+            $("#TrainingDate").datepicker("show");
+        });
+
+        loadTrainingDetails();
+
+        var currentTrainingId = 0;
+
+        $("#submitTrainingButton").click(function () {
+            var trainingName = $("#TrainingName").val();
+            var trainingDate = $("#TrainingDate").val();
+
+            if (trainingName === "") {
+                toastr.warning("Please enter the Training Name.");
+                $("#TrainingName").focus();
+                return false;
+            }
+            if (trainingDate === "") {
+                toastr.warning("Please select the Training Date.");
+                $("#TrainingDate").focus();
+                return false;
+            }
+            showLoader();
+            $.ajax({
+                url: '@Url.Action("SaveTraining", "Admin")',
+                type: 'POST',
+                data: JSON.stringify({
+                    TrainingName: trainingName,
+                    TrainingDate: trainingDate
+                }),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success("Training saved!");
+                        $("#TrainingName").val('');
+                        $("#TrainingDate").val('');
+                        loadTrainingDetails();
+                        hideLoader();
+                    } else {
+                        toastr.error(response.message || "Error saving training.");
+                        hideLoader();
+                    }
+                },
+                error: function () {
+                    toastr.error("Error saving training.");
+                    hideLoader();
+                }
+            });
+        });
+
+        function renderTrainingRow(training) {
+            //const qrDataUrl = encodeURIComponent("https://localhost:44372/Admin/Training_AttendanceDetails/" + training.Id);
+            const qrDataUrl = encodeURIComponent("https://ses.suzlon.com/ESGS/Admin/Training_AttendanceDetails/" + training.Id);
+            const qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + qrDataUrl;
+
+            // Get certificate counts from training object
+            const certCount = training.CertificateProvided || 0;
+            const totalCount = training.TotalAttendees || 0;
+
+            return `
+         <tr>
+             <td style="display:none;">${training.Id}</td>
+             <td>${training.TrainingName}</td>
+             <td>${training.TrainingDate}</td>
+             <td>
+                 <img src="${qrCodeUrl}" alt="QR Code" width="50"
+                     class="qr-code-img"
+                     data-id="${training.Id}"
+                     data-qrurl="${qrCodeUrl}"
+                     style="cursor:pointer;" />
+             </td>
+             <td>
+                 <a href="javascript:void(0);" class="attendance-list-link" data-trainingid="${training.Id}" title="Show Attendance List">
+                     <i class="fa fa-list" style="font-size:1.6em;"></i>
+                 </a>
+             </td>
+             <td>
+                 <button type="button" class="btn btn-mail sendall-mail-btn" data-trainingid="${training.Id}">
+                     <i class="fa fa-envelope"></i>
+                 </button>
+             </td>
+             <td>
+                 <span class="mail-sent-count">${certCount} / ${totalCount}</span>
+             </td>
+             <td>
+                 <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                 <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+             </td>
+         </tr>
+         `;
+        }
+        function loadTrainingDetails() {
+            $.ajax({
+                url: '@Url.Action("GetTrainingDetails", "Admin")',
+                type: 'GET',
+                success: function (data) {
+                    var tbody = $("#trainingDetailsTable tbody");
+                    tbody.empty();
+                    $.each(data, function (i, item) {
+                        tbody.append(renderTrainingRow(item));
+                    });
+                }
+            });
+        }
+
+
+        // QR Code Modal logic
+        window.selectedTrainingId = null;
+        window.selectedQrUrl = null;
+        $(document).on('click', '.qr-code-img', function () {
+            window.selectedTrainingId = $(this).data('id');
+            window.selectedQrUrl = $(this).data('qrurl');
+            $("#qrCodeModalImg").attr('src', window.selectedQrUrl);
+            $("#qrCodeModal").fadeIn();
+        });
+
+        $("#closeQrModal").on('click', function () {
+            $("#qrCodeModal").fadeOut();
+        });
+        $("#qrCodeModal").on('click', function (e) {
+            if (e.target === this) $(this).fadeOut();
+        });
+        $("#qrScanBtn").on('click', function () {
+            if (window.selectedTrainingId) {
+                //window.location.href = "https://localhost:44372/Admin/Training_AttendanceDetails/" + window.selectedTrainingId;
+                 window.location.href = "https://ses.suzlon.com/ESGS/Admin/Training_AttendanceDetails/" + window.selectedTrainingId;
+            }
+        });
+        $("#downloadQrFaBtn").on('click', function () {
+            showLoader();
+            var imgSrc = $("#qrCodeModalImg").attr("src");
+            var trainingId = window.selectedTrainingId || "qr";
+            fetch(imgSrc)
+                .then(response => response.blob())
+                .then(blob => {
+                    var url = window.URL.createObjectURL(blob);
+                    var link = document.createElement('a');
+                    link.href = url;
+                    link.download = "training_qr_" + trainingId + ".png";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                });
+            hideLoader();
+        });
+
+        $(document).on('click', '.edit-btn', function () {
+            var row = $(this).closest('tr');
+            var id = row.find('td:eq(0)').text();
+            var nameTd = row.find('td:eq(1)');
+            var dateTd = row.find('td:eq(2)');
+            var origName = nameTd.text();
+            var origDate = dateTd.text();
+
+            nameTd.html('<input type="text" class="form-control" value="' + origName + '">');
+            dateTd.html('<input type="text" class="form-control edit-date" value="' + origDate + '">');
+            dateTd.find('input').datepicker({
+                dateFormat: "dd-MM-yy",
+                changeMonth: true,
+                changeYear: true,
+                showButtonPanel: true
+            });
+
+            var actionTd = row.find('td:eq(7)');
+            actionTd.html(`
+            <button class="btn btn-sm btn-success save-btn">Save</button>
+            <button class="btn btn-sm btn-secondary cancel-btn">Cancel</button>
+        `);
+
+            row.data('origName', origName);
+            row.data('origDate', origDate);
+        });
+
+        $(document).on('click', '.save-btn', function () {
+            var row = $(this).closest('tr');
+            var id = row.find('td:eq(0)').text();
+            var newName = row.find('td:eq(1) input').val();
+            var newDate = row.find('td:eq(2) input').val();
+
+            if (newName === "") {
+                toastr.warning("Please enter the Training Name.");
+                $("#TrainingName").focus();
+                return false;
+            }
+            if (newDate === "") {
+                toastr.warning("Please select the Training Date.");
+                $("#TrainingDate").focus();
+                return false;
+            }
+            showLoader();
+            $.ajax({
+                url: '@Url.Action("UpdateTraining", "Admin")',
+                type: 'POST',
+                data: JSON.stringify({
+                    Id: id,
+                    TrainingName: newName,
+                    TrainingDate: newDate
+                }),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success("Training updated!");
+                        loadTrainingDetails();
+                        hideLoader();
+                    } else {
+                        toastr.error(response.message || "Error updating training.");
+                        hideLoader();
+                    }
+                }
+            });
+        });
+
+        $(document).on('click', '.cancel-btn', function () {
+            loadTrainingDetails();
+        });
+
+        $(document).on('click', '.delete-btn', function () {
+            var row = $(this).closest('tr');
+            var id = row.find('td:eq(0)').text();
+            if (confirm("Are you sure you want to delete this training?")) {
+                $.ajax({
+                    url: '@Url.Action("DeleteTraining", "Admin")',
+                    type: 'POST',
+                    data: JSON.stringify({ Id: id }),
+                    contentType: 'application/json; charset=utf-8',
+                    success: function (response) {
+                        if (response.success) {
+                            toastr.success("Training deleted!");
+                            loadTrainingDetails();
+                        } else {
+                            toastr.error(response.message || "Error deleting training.");
+                        }
+                    }
+                });
+            }
+        });
+
+        $(document).on('click', '.attendance-list-link', function () {
+            var trainingId = $(this).data('trainingid');
+            currentTrainingId = trainingId;
+            $("#attendanceListModalBody").html('<div class="text-center"><i class="fa fa-spinner fa-spin fa-2x"></i> Loading...</div>');
+            $("#attendanceListModal").modal('show');
+
+            $.ajax({
+                url: '@Url.Action("GetAttendanceList", "Admin")',
+                type: 'GET',
+                data: { id: trainingId },
+                success: function (response) {
+                    // response is expected as array of attendance objects
+                    var rows = '';
+                    if (response && response.length > 0) {
+                        for (var i = 0; i < response.length; i++) {
+                            var item = response[i];
+
+                        var url = '@Url.Action("CertificateView", "Admin")' +
+                            "?empCode=" + item.EmployeeCode +
+                            "&trainingId=" + item.TrainingId + "&email=" + item.EmployeeEmail;
+
+                            rows += `<tr>
+                        <td style="display:none;">${i + 1}</td>
+                        <td>${item.TrainingName}</td>
+                        <td>${item.TrainingDate}</td>
+                        <td>${item.EmployeeName}</td>
+
+                        <td>
+                         <a href="${url}" target="_blank">
+                             <i class="fa fa-certificate" style="color:#00827f;font-size:1.6em;cursor:pointer;" title="View Certificate"></i>
+                         </a>
+                       </td>
+
+                        <td>
+                         <a href="javascript:void(0);" class="download-certificate-link" data-empcode="${item.EmployeeCode}" data-empemail="${item.EmployeeEmail}" data-trainingid="${item.TrainingId}" title="Download Certificate">
+                           <i class="fa fa-download" style="color:#16a085;font-size:1.3em;cursor:pointer;"></i>
+                         </a>
+                          </td>
+
+                        <td>
+                            <button type="button" class="btn btn-mail send-mail-btn" data-empcode="${item.EmployeeCode}" data-empemail="${item.EmployeeEmail}" data-trainingid="${trainingId}">
+                                <i class="fa fa-envelope"></i>
+                            </button>
+                        </td>
+
+                       <td>
+                            ${
+                                item.MailSentCount == 1
+                                    ? '<i class="fa fa-check" style="color:green;font-size:1.5em;"></i>'
+                                    : '<i class="fa fa-times" style="color:red;font-size:1.5em;"></i>'
+                            }
+                        </td>
+                    </tr>`;
+                        }
+                    } else {
+                        rows = '<tr><td colspan="7">No attendance records found.</td></tr>';
+                    }
+                    // Fill table tbody
+                    $('#attendanceList tbody').html(rows);
+                    // Remove spinner
+                    $("#attendanceListModalBody").html($('.col-md-12').parent());
+                },
+                error: function () {
+                    $("#attendanceListModalBody").html('<div class="text-danger text-center">Failed to load attendance list.</div>');
+                }
+            });
+        });
+
+        $(document).on('click', '.send-mail-btn', function () {
+            var empCode = $(this).data('empcode');
+            var empEmail = $(this).data('empemail');
+            var trainingId = $(this).data('trainingid');
+
+            // Show spinner or disable button if you want
+            showLoader();
+            $.ajax({
+                url: '@Url.Action("SendCertificateMail", "Admin")',
+                type: 'POST',
+                data: JSON.stringify({ empCode: empCode, trainingId: trainingId, email: empEmail }),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success("Mail sent successfully!");
+                        loadTrainingDetails();
+                        hideLoader();
+
+                    } else {
+                        toastr.error(response.message || "Error sending mail.");
+                        loadTrainingDetails();
+                        hideLoader();
+
+                    }
+                },
+                error: function () {
+                    toastr.error("Error sending mail.");
+                    hideLoader();
+
+                }
+            });
+        });
+
+        $(document).on('click', '.sendall-mail-btn', function () {
+
+            const trainingId = $(this).data('trainingid');
+            if (confirm("Send certificate emails to all attendees for this training?")) {
+                showLoader();
+                $.ajax({
+                    url: '@Url.Action("SendAllCertificatesMail", "Admin")',
+                    method: 'POST',
+                    data: { trainingId: trainingId },
+                    success: function (response) {
+                        if (response.success) {
+                            alert("All certificate mails sent successfully!");
+                            loadTrainingDetails();
+                            hideLoader();
+                        } else {
+                            alert("Error: " + response.message);
+                            loadTrainingDetails();
+                            hideLoader();
+                        }
+                    },
+                    error: function (xhr) {
+                        alert("Failed to send certificate mails!");
+                        hideLoader();
+                    }
+                });
+            }
+        });
+
+
+        $(document).on('click', '.download-certificate-link', function () {
+            var empCode = $(this).data('empcode');
+            var empEmail = $(this).data('empemail');
+            var trainingId = $(this).data('trainingid');
+            var url = '@Url.Action("CertificateView", "Admin")' + '?empCode=' + empCode + '&trainingId=' + trainingId + "&email=" + empEmail;
+
+            // Create a hidden iframe
+            var $iframe = $('<iframe>', {
+                src: url,
+                style: 'width:1100px;height:50px;position:absolute;left:-9999px;top:-9999px;'
+            }).appendTo('body');
+
+            $iframe.on('load', function () {
+                var iframeDoc = $iframe[0].contentDocument || $iframe[0].contentWindow.document;
+                var certificateDiv = iframeDoc.getElementById('certificate');
+
+                if (certificateDiv) {
+                    html2canvas(certificateDiv, { useCORS: true }).then(function (canvas) {
+                        var link = document.createElement('a');
+                        link.href = canvas.toDataURL('image/png');
+                        link.download = 'Certificate_' + empCode + '.png';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        $iframe.remove();
+                    });
+                } else {
+                    alert('Certificate not found.');
+                    $iframe.remove();
+                }
+            });
+        });
+
+        $(document).on('click', '.btn-download-attendance-list', function () {
+            showLoader();
+            console.log("download click", currentTrainingId);
+            $.ajax({
+                 url: '@Url.Action("DownloadAttendanceListExcel", "Admin")',
+                method: 'POST',
+                data: { id: currentTrainingId },
+                xhrFields: {
+                    responseType: 'blob'
+                },
+                success: function (blob) {
+                        var link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = "Attendance_List.xlsx";
+                        link.click();
+                        alert("Attendance list successfully downloaded!");
+                        hideLoader();
+                },
+                error: function (xhr) {
+                    alert("Failed to download attendance list!");
+                    hideLoader();
+                }
+            });
+        });
+
+    });
+</script>

@@ -1,0 +1,154 @@
+﻿@using ESGLP.Models;
+@using System.Configuration;
+@{
+    ViewBag.Title = "TrainingCalendar";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+
+}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive UI Layout with Links</title>
+</head>
+
+<style>
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+
+<body>
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")"><span class="text">Home</span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Training</span>
+        </div>
+    </div>
+
+    <div class="grid" id="dynamicGrid"></div>
+
+    <script>
+        // Data with a start date to control "New" label visibility
+        const gridData = [
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/banquet_17905626.gif")',
+                label: 'Sustainability Sync Meet',
+                link: '@Url.Action("SustainabilitySyncMeet", "Home")',
+                startDate: '@ViewBag.TranningMaxDate5'
+
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/coexistence_16767050.gif")',
+                label: 'Coffee Session Webinars',
+                link: '@Url.Action("CoffeeSessionWebinars", "Home")',
+                startDate: '@ViewBag.TranningMaxDate4'
+
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/record_16903797.gif")',
+                label: 'Podcast',
+                link: '@Url.Action("Podcast", "Home")',
+                startDate: '@ViewBag.TranningMaxDate3'
+
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/document_15591400.gif")',
+                label: 'Training Materials',
+                link: '@Url.Action("TrainingMaterials", "Home")',
+                startDate: '@ViewBag.TranningMaxDate'
+
+
+            },
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/video_16075681.gif")',
+                label: 'Recorded Sessions',
+                link: '@Url.Action("RecordedSessions", "Home")',
+                startDate: '@ViewBag.TranningMaxDate'
+            },
+
+            @*{
+                icon: '@Url.Content("~/Content/Icon/GIF/calendar_16272974.gif")',
+                label: 'Attendance Record',
+                link: '@Url.Action("AttendancePage", "Home")',
+                startDate:'@ViewBag.AttendancePageMaxDate'
+
+            }*@
+
+
+           @if (_userInfo != null && _userInfo.IsAdmin)
+           {
+               <text>
+               {
+                   icon: '@Url.Content("~/Content/Icon/GIF/calendar_16272974.gif")',
+                   label: 'Attendance Record',
+                   link: '@Url.Action("AttendancePage", "Home")',
+                   startDate: '@ViewBag.AttendancePageMaxDate'
+               }
+               </text>
+           }
+               ];
+
+
+           const gridContainer = document.getElementById('dynamicGrid');
+           const currentDate = new Date();
+
+           gridData.forEach(item => {
+               const linkElement = document.createElement('a');
+               linkElement.href = item.link;
+               linkElement.classList.add('grid-item');
+
+               const iconElement = document.createElement('img');
+               iconElement.src = item.icon;
+
+               const labelElement = document.createElement('p');
+               labelElement.textContent = item.label;
+             
+               // Calculate if the "New" label should be displayed
+               const startDate = new Date(item.startDate);
+               const timeDifference = currentDate - startDate;
+               const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+               // Add "New" label if within 15 days
+               if (daysDifference >= 0 && daysDifference <= 15) {
+                   const newLabelElement = document.createElement('span');
+                   newLabelElement.textContent = 'New';
+                   newLabelElement.classList.add('new-label');
+                   labelElement.appendChild(newLabelElement);
+               }
+
+               linkElement.appendChild(iconElement);
+               linkElement.appendChild(labelElement);
+               gridContainer.appendChild(linkElement);
+           });
+    </script>
+</body>
+</html>

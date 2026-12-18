@@ -1,0 +1,1006 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\ESGS Publish</_PublishTargetUrl>
+    <History>True|2025-02-11T04:29:08.5464586Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="AttendancePage/Sustainable Supply Chain BRSR Core Framework %28Procurement team%29 - Attendance 16th Dec 24%281-6%29.xlsx">
+      <publishTime>12/17/2024 19:19:30</publishTime>
+    </File>
+    <File Include="AttendancePage/Sustainable Supply Chain BRSR Core Framework %28Procurement team%29 - Feedback form 16th Dec 24%281-1%29.xlsx">
+      <publishTime>12/17/2024 19:19:30</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="bin/ESGLP.dll">
+      <publishTime>02/12/2025 17:04:27</publishTime>
+    </File>
+    <File Include="bin/ESGLP.pdb">
+      <publishTime>02/12/2025 17:04:27</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>11/27/2024 10:37:46</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>11/27/2024 10:37:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe.config">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>11/27/2024 10:37:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Managed.Core.targets">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Win32.Primitives.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.AppContext.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Console.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.DiagnosticSource.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.FileVersionInfo.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.StackTrace.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Globalization.Calendars.dll">
+      <publishTime>11/27/2024 10:37:50</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.ZipFile.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.Primitives.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Net.Http.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Net.Sockets.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Runtime.InteropServices.RuntimeInformation.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Algorithms.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Encoding.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Primitives.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.X509Certificates.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Threading.Tasks.Extensions.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.ValueTuple.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.ReaderWriter.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XmlDocument.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.XDocument.dll">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>11/27/2024 10:37:52</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>11/27/2024 10:37:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>11/27/2024 10:37:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>11/27/2024 10:37:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>11/27/2024 10:37:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>11/27/2024 10:37:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>11/27/2024 10:37:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>11/27/2024 10:37:44</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>11/27/2024 10:37:56</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.rtl.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.rtl.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.rtl.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-grid.rtl.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.rtl.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.rtl.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.rtl.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-reboot.rtl.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.rtl.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.rtl.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.rtl.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap-utilities.rtl.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.rtl.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.rtl.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.rtl.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/bootstrap.rtl.min.css.map">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/customstyle.css">
+      <publishTime>12/04/2024 15:05:04</publishTime>
+    </File>
+    <File Include="Content/fixedHeader.dataTables.min.css">
+      <publishTime>11/27/2024 10:33:36</publishTime>
+    </File>
+    <File Include="Content/font-awesome.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/font-awesome.min.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/achieve_16780805.gif">
+      <publishTime>12/04/2024 16:35:22</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/adaptability_17905281.gif">
+      <publishTime>12/04/2024 13:54:34</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Admin ESGS.gif">
+      <publishTime>01/29/2025 15:18:26</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/agenda_16272979.gif">
+      <publishTime>12/04/2024 11:20:04</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/alarm_16272965.gif">
+      <publishTime>12/04/2024 11:19:52</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/banquet_17905626.gif">
+      <publishTime>12/04/2024 14:17:04</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/boss_17556378.gif">
+      <publishTime>12/06/2024 13:28:00</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/calendar_16272974.gif">
+      <publishTime>12/04/2024 11:41:56</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/certificate_12035119.gif">
+      <publishTime>12/04/2024 12:04:02</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/checklist_16272969.gif">
+      <publishTime>12/04/2024 11:06:42</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/cloud-connect_15594421.gif">
+      <publishTime>12/04/2024 16:03:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/coexistence_16767050.gif">
+      <publishTime>12/04/2024 17:06:40</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Company policies document.gif">
+      <publishTime>12/04/2024 12:33:02</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/construction_15700528.gif">
+      <publishTime>12/04/2024 17:10:26</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Corporate_Governance.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/customer-support_12134194.gif">
+      <publishTime>12/04/2024 11:20:22</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/database_12525297.gif">
+      <publishTime>12/06/2024 13:28:00</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/DEIB_Policy.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/delivery_18485011.gif">
+      <publishTime>12/04/2024 13:00:48</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Dividens.gif">
+      <publishTime>12/04/2024 12:29:44</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/document_15591400.gif">
+      <publishTime>12/04/2024 16:12:34</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/earth windchime.gif">
+      <publishTime>12/04/2024 12:09:42</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/efficiency_16678243.gif">
+      <publishTime>12/04/2024 13:56:46</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/film_12749767.gif">
+      <publishTime>12/04/2024 17:03:14</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/fulfillment_15309742.gif">
+      <publishTime>12/04/2024 11:39:52</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/goal_16104289.gif">
+      <publishTime>12/04/2024 16:35:22</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/growth_16059849.gif">
+      <publishTime>12/04/2024 14:05:48</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/helpdesk_15370738.gif">
+      <publishTime>12/05/2024 14:22:10</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/homework_12035155.gif">
+      <publishTime>12/04/2024 14:03:14</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Human_Rights.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/ice-hockey_15574450.gif">
+      <publishTime>12/04/2024 11:59:16</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/idea_17688141.gif">
+      <publishTime>12/06/2024 09:18:18</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/job_16104275.gif">
+      <publishTime>12/04/2024 11:54:06</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/logout_17905745.gif">
+      <publishTime>12/04/2024 15:48:06</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Mailer template.gif">
+      <publishTime>01/07/2025 16:24:25</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/medal_13311751.gif">
+      <publishTime>12/04/2024 11:56:38</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/mentorship_16059782.gif">
+      <publishTime>12/04/2024 15:16:44</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/mind_16104274.gif">
+      <publishTime>12/06/2024 09:18:18</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/online-education_17905193.gif">
+      <publishTime>12/06/2024 13:28:00</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/pdf_17110610.gif">
+      <publishTime>12/04/2024 16:15:04</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/personnel_17905666.gif">
+      <publishTime>12/04/2024 14:01:42</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/pie-chart_16275744.gif">
+      <publishTime>12/05/2024 11:08:56</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Platfrom.gif">
+      <publishTime>01/07/2025 11:55:50</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/presentation_15374755.gif">
+      <publishTime>12/04/2024 12:13:46</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/public-relations_17905615.gif">
+      <publishTime>12/04/2024 12:52:44</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/record_16903797.gif">
+      <publishTime>12/04/2024 17:06:40</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Responsible_Business_Conduct.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/route_11201859.gif">
+      <publishTime>12/04/2024 14:04:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/sales_16766975.gif">
+      <publishTime>12/04/2024 12:41:24</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Stakeholder_Engagement.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Supplier Code of Conduct.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Sustainability_Policy.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Sustainable_Sourcing.gif">
+      <publishTime>12/05/2024 17:02:58</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/target_12756215.gif">
+      <publishTime>12/04/2024 11:31:42</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/Therapist.gif">
+      <publishTime>12/04/2024 12:50:08</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/upload document.gif">
+      <publishTime>01/29/2025 12:56:06</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/upload drag and drop.gif">
+      <publishTime>01/30/2025 14:04:15</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/upload video.gif">
+      <publishTime>01/29/2025 12:58:27</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/video-channel_14255778.gif">
+      <publishTime>12/04/2024 17:03:14</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/video_16075681.gif">
+      <publishTime>12/04/2024 17:03:14</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/web-structure_14447638.gif">
+      <publishTime>12/04/2024 11:47:56</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/winners_14164996.gif">
+      <publishTime>12/04/2024 16:47:18</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/winner_17503318.gif">
+      <publishTime>12/04/2024 16:47:18</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/work-home_17675733.gif">
+      <publishTime>12/04/2024 15:41:08</publishTime>
+    </File>
+    <File Include="Content/Icon/GIF/worker_16768510.gif">
+      <publishTime>12/05/2024 14:22:10</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/cloud-connect_15594421.png">
+      <publishTime>12/04/2024 16:04:08</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/helpdesk_15370738.png">
+      <publishTime>12/05/2024 14:24:02</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/logout_17905745.png">
+      <publishTime>12/04/2024 15:48:02</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/mentorship_16059782.png">
+      <publishTime>12/04/2024 15:18:14</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/mentor_16678425.png">
+      <publishTime>12/05/2024 14:28:54</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/work-home_17675733.png">
+      <publishTime>12/04/2024 15:40:54</publishTime>
+    </File>
+    <File Include="Content/Icon/PNG/worker_16768510.png">
+      <publishTime>12/05/2024 14:24:02</publishTime>
+    </File>
+    <File Include="Content/images/details_close.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/details_open.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/page-loader.gif">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_flat_0_888888_40x100.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_flat_0_aaaaaa_40x100.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_flat_75_ffffff_40x100.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_25_e1f0f5_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_55_444444_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_55_fbf9ee_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_65_ffffff_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_75_dadada_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_glass_75_e6e6e6_1x400.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_highlight-soft_75_cccccc_1x100.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-bg_inset-soft_95_fef1ec_1x100.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-icons_222222_256x240.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-icons_309bbf_256x240.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-icons_454545_256x240.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-icons_bf3030_256x240.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/images/ui-icons_ffffff_256x240.png">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/ITHelpdesk.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/jquery-ui.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/jquery.dataTables.min.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/Login.css">
+      <publishTime>11/28/2024 15:27:28</publishTime>
+    </File>
+    <File Include="Content/responsive.dataTables.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/select2.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/select2.min.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>02/06/2025 10:04:50</publishTime>
+    </File>
+    <File Include="Content/toastr.css">
+      <publishTime>11/27/2024 10:33:38</publishTime>
+    </File>
+    <File Include="EResourceLib/India-NCAP-Proposal-Final.pdf">
+      <publishTime>12/06/2024 16:51:18</publishTime>
+    </File>
+    <File Include="EResourceLib/MGISC_Menstrual_Waste_Management_WASH_Network.pdf">
+      <publishTime>12/06/2024 16:51:18</publishTime>
+    </File>
+    <File Include="EResourceLib/practical_guide_WED_2024.pdf">
+      <publishTime>12/06/2024 16:51:18</publishTime>
+    </File>
+    <File Include="EResourceLib/The Journey of Ozone Layer.pdf">
+      <publishTime>12/06/2024 16:51:18</publishTime>
+    </File>
+    <File Include="EResourceLib/World-Steel-in-Figures 2024.pdf">
+      <publishTime>12/06/2024 16:51:18</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>11/27/2024 10:33:30</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>11/27/2024 10:33:30</publishTime>
+    </File>
+    <File Include="Images/ass.png">
+      <publishTime>08/21/2024 10:18:28</publishTime>
+    </File>
+    <File Include="Images/atoz.png">
+      <publishTime>08/21/2024 10:18:28</publishTime>
+    </File>
+    <File Include="Images/attendance.png">
+      <publishTime>10/22/2024 15:55:22</publishTime>
+    </File>
+    <File Include="Images/Background.jpg">
+      <publishTime>08/21/2024 10:18:30</publishTime>
+    </File>
+    <File Include="Images/bg.jpg">
+      <publishTime>11/28/2024 15:25:14</publishTime>
+    </File>
+    <File Include="Images/dashboard.gif">
+      <publishTime>08/21/2024 10:18:30</publishTime>
+    </File>
+    <File Include="Images/DCI Login.jpg">
+      <publishTime>11/27/2024 10:33:56</publishTime>
+    </File>
+    <File Include="Images/favicon.ico">
+      <publishTime>08/21/2024 10:18:30</publishTime>
+    </File>
+    <File Include="Images/FlashScreen.gif">
+      <publishTime>12/06/2024 17:01:10</publishTime>
+    </File>
+    <File Include="Images/image.png">
+      <publishTime>12/06/2024 19:34:14</publishTime>
+    </File>
+    <File Include="Images/image3.png">
+      <publishTime>12/06/2024 19:37:48</publishTime>
+    </File>
+    <File Include="Images/Nishtha_Leadershippage - Copy.png">
+      <publishTime>12/05/2024 12:05:24</publishTime>
+    </File>
+    <File Include="Images/Nishtha_Leadershippage.png">
+      <publishTime>11/28/2024 12:26:00</publishTime>
+    </File>
+    <File Include="Images/SHIELD.mp4">
+      <publishTime>10/29/2024 18:45:20</publishTime>
+    </File>
+    <File Include="Images/Suzlon Logo-white.png">
+      <publishTime>11/27/2024 10:34:14</publishTime>
+    </File>
+    <File Include="Images/suzlon-logo.png">
+      <publishTime>11/27/2024 10:34:14</publishTime>
+    </File>
+    <File Include="Images/Task image.png">
+      <publishTime>10/22/2024 15:48:46</publishTime>
+    </File>
+    <File Include="Notifications/Green Steel Taxonomy.pdf">
+      <publishTime>12/17/2024 19:20:34</publishTime>
+    </File>
+    <File Include="Notifications/Suzlon_Sustainability_Report_FY 23-24.pdf">
+      <publishTime>12/06/2024 10:30:28</publishTime>
+    </File>
+    <File Include="Policy/Corporate_Governance_Policy.pdf">
+      <publishTime>11/26/2024 18:17:22</publishTime>
+    </File>
+    <File Include="Policy/DEIB_Policy.pdf">
+      <publishTime>11/26/2024 18:17:22</publishTime>
+    </File>
+    <File Include="Policy/Human_Rights_Policy.pdf">
+      <publishTime>11/26/2024 18:17:22</publishTime>
+    </File>
+    <File Include="Policy/Responsible_Business_Conduct_Policy.pdf">
+      <publishTime>11/26/2024 18:17:20</publishTime>
+    </File>
+    <File Include="Policy/Stakeholder_Engagement_Policy.pdf">
+      <publishTime>11/26/2024 18:17:20</publishTime>
+    </File>
+    <File Include="Policy/Supplier_Code_of_Conduct.pdf">
+      <publishTime>11/26/2024 18:17:20</publishTime>
+    </File>
+    <File Include="Policy/Sustainability_Policy.pdf">
+      <publishTime>11/26/2024 18:17:20</publishTime>
+    </File>
+    <File Include="Policy/Sustainable_Sourcing_Policy.pdf">
+      <publishTime>11/26/2024 18:17:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/CETP Notification dated 9.9.2024.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Compensation_PWM Rules.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/CPCB Letter to All SPCBs PCCs &amp; RDs_dated_02-07-2024 for Used oil.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Draft - Hazardous &amp; Other Wastes %28M&amp;TM%29 Second Amendment Rules, 2024.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Draft Notification_Remediation of Contaminated Sites.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/ECCR OM 14-6-2024_240619_215938.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Ecomark Rules_2024.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Environment Relief Fund %28Amendment%29 Scheme, 2024.pdf">
+      <publishTime>12/19/2024 14:43:03</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Exemption from Air Act.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Exemption from water Act-1.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/GSR-177%28E%29-[12032024]-HOWastes-%28Management-and-Transboundary-Movement%29-Amendment-Rules-2024.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/MPCB DG Set Circular 02-06-2023.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/NOISE POLLUTION.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/PROBES-75 Guidelines For Developing Greenbelts.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Public Liability Insurance %28Amendment%29 Rules, 2024.pdf">
+      <publishTime>12/19/2024 14:43:03</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Streamline consent and establishment procedures.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/Water Act - New Rules for Pollution Inquiries and Penalties.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="RegularatoryUpdates/White Category Industries_Notofication_2024.pdf">
+      <publishTime>12/06/2024 10:33:20</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.bundle.js">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.bundle.js.map">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.bundle.min.js">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.bundle.min.js.map">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.esm.js">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.esm.js.map">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.esm.min.js">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.esm.min.js.map">
+      <publishTime>08/21/2024 10:08:34</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>11/26/2024 20:15:40</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js.map">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>11/26/2024 20:15:40</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js.map">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/dataTables.fixedHeader.min.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/dataTables.responsive.min.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/ITHelpDesk.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>11/26/2024 20:15:40</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>11/26/2024 20:15:40</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.min.js">
+      <publishTime>11/26/2024 20:15:40</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.min.map">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.slim.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.slim.min.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.0.slim.min.map">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery.dataTables.min.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/jquery.min.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.8.3.js">
+      <publishTime>11/26/2024 20:15:42</publishTime>
+    </File>
+    <File Include="Scripts/popper.min.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/select2.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/select2.min.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/toastr.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Scripts/ValidationPrecision.js">
+      <publishTime>08/21/2024 10:08:36</publishTime>
+    </File>
+    <File Include="Views/Admin/Index.cshtml">
+      <publishTime>02/10/2025 09:53:26</publishTime>
+    </File>
+    <File Include="Views/Admin/UploadDocument.cshtml">
+      <publishTime>02/13/2025 10:26:29</publishTime>
+    </File>
+    <File Include="Views/Admin/UploadVideo.cshtml">
+      <publishTime>02/13/2025 14:32:16</publishTime>
+    </File>
+    <File Include="Views/Home/About.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/Home/Achivers.cshtml">
+      <publishTime>12/05/2024 11:20:18</publishTime>
+    </File>
+    <File Include="Views/Home/AcrossGroup.cshtml">
+      <publishTime>12/06/2024 11:23:14</publishTime>
+    </File>
+    <File Include="Views/Home/AttendancePage.cshtml">
+      <publishTime>02/10/2025 15:13:31</publishTime>
+    </File>
+    <File Include="Views/Home/BadgeHolders.cshtml">
+      <publishTime>12/05/2024 11:20:44</publishTime>
+    </File>
+    <File Include="Views/Home/BU.cshtml">
+      <publishTime>01/10/2025 11:37:39</publishTime>
+    </File>
+    <File Include="Views/Home/Contact.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/Home/DidYouKnow.cshtml">
+      <publishTime>01/10/2025 11:02:56</publishTime>
+    </File>
+    <File Include="Views/Home/EResource.cshtml">
+      <publishTime>02/11/2025 12:04:57</publishTime>
+    </File>
+    <File Include="Views/Home/Facts.cshtml">
+      <publishTime>01/10/2025 11:02:16</publishTime>
+    </File>
+    <File Include="Views/Home/FlashScreen.cshtml">
+      <publishTime>12/06/2024 17:10:10</publishTime>
+    </File>
+    <File Include="Views/Home/HeadSustainability.cshtml">
+      <publishTime>01/07/2025 18:07:19</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>02/12/2025 15:56:12</publishTime>
+    </File>
+    <File Include="Views/Home/KPIManufacturing.cshtml">
+      <publishTime>01/03/2025 16:33:22</publishTime>
+    </File>
+    <File Include="Views/Home/KPIOMSBusiness.cshtml">
+      <publishTime>01/03/2025 16:33:01</publishTime>
+    </File>
+    <File Include="Views/Home/KPIProjects.cshtml">
+      <publishTime>01/06/2025 10:32:54</publishTime>
+    </File>
+    <File Include="Views/Home/KPISEForge.cshtml">
+      <publishTime>01/03/2025 16:33:37</publishTime>
+    </File>
+    <File Include="Views/Home/Manufacturing.cshtml">
+      <publishTime>01/10/2025 11:03:12</publishTime>
+    </File>
+    <File Include="Views/Home/Notifications.cshtml">
+      <publishTime>02/10/2025 15:13:50</publishTime>
+    </File>
+    <File Include="Views/Home/OMSBusiness.cshtml">
+      <publishTime>01/09/2025 10:00:24</publishTime>
+    </File>
+    <File Include="Views/Home/Policies.cshtml">
+      <publishTime>02/11/2025 15:30:17</publishTime>
+    </File>
+    <File Include="Views/Home/Projects.cshtml">
+      <publishTime>01/10/2025 11:03:37</publishTime>
+    </File>
+    <File Include="Views/Home/RecordedSessions.cshtml">
+      <publishTime>02/07/2025 14:35:02</publishTime>
+    </File>
+    <File Include="Views/Home/RegulatoryUpdates.cshtml">
+      <publishTime>02/11/2025 12:12:53</publishTime>
+    </File>
+    <File Include="Views/Home/SEForge.cshtml">
+      <publishTime>01/10/2025 11:04:08</publishTime>
+    </File>
+    <File Include="Views/Home/TrainingCalendar.cshtml">
+      <publishTime>02/07/2025 14:33:46</publishTime>
+    </File>
+    <File Include="Views/Home/TrainingVideo.cshtml">
+      <publishTime>02/11/2025 14:53:30</publishTime>
+    </File>
+    <File Include="Views/Home/WorkInProgress.cshtml">
+      <publishTime>11/27/2024 11:07:10</publishTime>
+    </File>
+    <File Include="Views/Home/WorkShopVideo.cshtml">
+      <publishTime>02/11/2025 13:01:15</publishTime>
+    </File>
+    <File Include="Views/Home/Workspace.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/Login/Index.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>02/14/2025 11:29:37</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>11/27/2024 10:37:36</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>02/14/2025 11:30:21</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Training";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div class="bg"></div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Digital Zone</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .content {
+            display: flex;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            /* align-items: center;*/
+            padding: 20px;
+        }
+
+            .image-section img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 8px;
+                box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+        .text-section {
+            flex: 2;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+            .text-section p {
+                margin: 10px 0;
+                font-size: 12px;
+            }
+
+            .text-section strong {
+                font-weight: bold;
+                color: #000;
+            }
+    </style>
+</head>
+
+<body>
+    <!--<div class="header">
+        <div></div>-->
+    <!-- Empty div for spacing -->
+    <!--<div class="header-title">
+            <a href="@Url.Action("Index", "Home")"> Home </a> >>
+            Connect with Head-Sustainability & ESG
+        </div>
+        <a href="@Url.Action("Index", "Home")" class="back-button" style="color:#fff">Back</a>
+    </div>-->
+
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Connect with Head-Sustainability & ESG</span>
+        </div>
+    </div>
+
+
+    <div class="content" style="margin-top:10px;">
+        <div class="image-section">
+            @*<img src="https://via.placeholder.com/300x450" alt="CEO Image">*@
+            @*<img src="~/Images/Nishtha_Leadershippage.png" />*@
+            <img src="~/Images/Nishtha_Leadershippage - Copy.png" />
+        </div>
+        <div class="text-section">
+            <p>Dear Team,</p>
+            <p>
+                Welcome to our newly launched ESG Platform! This platform is designed to foster seamless communication, enhance collaboration, and provide you with all the resources you need in one place.
+            </p>
+            <p>
+                Through this platform, you can stay updated with the latest company announcements, access training materials, and share your feedback directly with the leadership team. We believe that transparency and accessibility are key to building a stronger and more connected workforce.
+            </p>
+            <p>
+                Feel free to explore the various sections, from your personal dashboard to the interactive forums where you can engage with colleagues from different departments. Your input is invaluable in shaping the future of our organization.
+            </p>
+            <p>
+                Let’s work together to make this initiative a success!
+            </p>
+            <p>
+                Sincerely,<br><strong>
+                    Nishtha Gupta
+                </strong>
+                (Head - Sustainability & ESG)
+                <br>(Phone : 02067022096)
+            </p>
+
+        </div>
+    </div>
+</body>
+</html>
+

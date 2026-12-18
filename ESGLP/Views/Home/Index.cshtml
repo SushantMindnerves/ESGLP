@@ -1,0 +1,283 @@
+﻿
+@using System.Configuration;
+@using ESGLP.Models;
+@{
+    ViewBag.Title = "Home";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive UI Layout with Links</title>
+    <style>
+        .col-4-bg {
+            grid-template-columns: repeat(2, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            /*border: 1px solid #838383;*/
+            padding: 5%;
+        }
+
+        .col-4-bglatestUpdate {
+            grid-template-columns: repeat(1, 1fr) !important;
+            margin: 0px;
+            background-color: #ededed78;
+            border-radius: 20px;
+            padding: 5%;
+        }
+
+        .latestUpdate {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            padding: 7px 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ededed78;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        .regulatoryUpdates {
+            background-color: #ffffff !important;
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border-top: 4px solid transparent;
+            height: 85px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animated-text {
+            position: relative;
+            width: 100%;
+            font-size: 13px !important;
+            padding-left: 20px;
+            animation: moveUp 7s linear infinite;
+            max-height: none; /* Ensure no height limit */
+            overflow: hidden; /* Keep scrolling behavior */
+            white-space: nowrap;
+            display: block;
+        }
+
+            .animated-text:hover {
+                animation-play-state: paused;
+            }
+
+        .latestUpdate {
+            display: block; /* Change from grid */
+            padding: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ededed78;
+            border-radius: 20px;
+        }
+
+        @@keyframes moveUp {
+            0% {
+                bottom: -150%;
+            }
+
+            100% {
+                bottom: 150%;
+            }
+        }
+
+        .new-label {
+            background-color: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: lightingEffect 1s infinite;
+        }
+
+        @@keyframes lightingEffect {
+            0% {
+                background-color: red;
+                color: white;
+            }
+
+            50% {
+                background-color: white;
+                color: red;
+            }
+
+            100% {
+                background-color: red;
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="row" style="display: flex;">
+        <div class="col-sm-4" style="padding: 2%;">
+            <div class="row grid col-4-bg" id="dynamicGrid1"></div>
+            <div class="row latestUpdate col-4-bglatestUpdate">
+                <div class="regulatoryUpdates">
+                    <div class="animated-text">
+                        <label style="font-weight: bold;">Latest Updates:</label>
+
+                        @if (ViewBag.LatestDocuments != null && ViewBag.LatestDocuments.Count > 0)
+                        {
+                            foreach (var document in ViewBag.LatestDocuments)
+                            {
+                                string documentUrl = Url.Content($"~/DocumentUploadPath/{document.FileName}");
+                                <div style="margin-bottom: 10px;">
+                                    <u style="color: #007bff;">
+                                        <a href="@documentUrl" target="_blank">
+                                            @document.FileName
+                                        </a>
+                                        <span style="color: Red; font-weight: bold; margin-left: 10px;">New</span>
+                                    </u>
+                                </div>
+                            }
+                        }
+                        @if (ViewBag.LatestVideos != null && ViewBag.LatestVideos.Count > 0)
+                        {
+                            foreach (var video in ViewBag.LatestVideos)
+                            {
+                                string videoUrl = Url.Content($"~/UploadedFiles/{video.FileName}");
+                                <div style="margin-bottom: 10px;">
+                                    <u style="color: #007bff;">
+                                        <a href="@videoUrl" target="_blank">
+                                            @video.FileName
+                                        </a>
+                                        <span style="color: Red; font-weight: bold; margin-left: 10px;">New</span>
+                                    </u>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4" style="padding: 2%;">
+            <div class="row grid col-4-bg" id="dynamicGrid2"></div>
+        </div>
+        <div class="col-sm-4" style="padding: 2%;">
+            <div class="row grid col-4-bg" id="dynamicGrid3"></div>
+        </div>
+    </div>
+    @*<div class="row" style="display: flex;">
+
+            <div class="col-sm-4" style="padding: 2%;">
+                <div class="row grid col-4-bg" id="dynamicGrid1">
+                </div>
+
+                <div class="row latestUpdate col-4-bglatestUpdate">
+                    <div class="regulatoryUpdates">
+                        <div class="animated-text">
+                            <label style="font-weight:bold;">Latest Updates:</label><br />
+                            <u style="color: #007bff;"> <a href="/ESGS/Notifications/Green Steel Taxonomy.pdf" target="_blank" style="">Green Steel Taxonomy.pdf</a></u>
+                            <br /> <br />
+                            <u style="color: #007bff;"> <a href="/ESGS/Notifications/Suzlon_Sustainability_Report_FY 23-24.pdf" target="_blank" style="">Suzlon Sustainability Report FY 23-24.pdf</a></u>
+                            <br /> <br />
+                            <u style="color: #007bff;"> <a href="https://www.suzlon.com/NewPdf/Financial_Reports_&_Presentations/2023-24/Business_Responsibility_and_Sustainability_Report-Annual_Report_2023-24.pdf" target="_blank" style="">Business Resposibility and Sustainability reporting FY23-24</a></u>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4" style="padding: 2%;">
+                <div class="row grid col-4-bg" id="dynamicGrid2"></div>
+            </div>
+
+            <div class="col-sm-4" style="padding: 2%; ">
+                <div class="row grid col-4-bg" id="dynamicGrid3"></div>
+            </div>
+
+        </div>*@
+
+<script>
+
+      const gridData1 = [
+          { icon: '@Url.Content("~/Content/Icon/GIF/earth windchime.gif")', label: 'Across Suzlon Group', link: '@Url.Action("AcrossGroup", "Home")', isTargetBlank: false, addedDate: '@ViewBag.AcrossSuzlonGroupMaxDate'},
+          { icon: '@Url.Content("~/Content/Icon/GIF/job_16104275.gif")', label: 'Business Unit', link: '@Url.Action("BU", "Home")', isTargetBlank: false, addedDate: '@ViewBag.BusinessUnitMaxDateMaxDate'  },
+          {
+              icon: '@Url.Content("~/Content/Icon/GIF/document_15591400.gif")', label: 'Policies', link: '@Url.Action("Policies", "Home")', isTargetBlank: false, addedDate: '@ViewBag.PoliceMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/web-structure_14447638.gif")', label: 'Sustainability Facts', link: '@Url.Action("Facts", "Home")', isTargetBlank: false,addedDate: '@ViewBag.FactMaxDate' },
+
+        ];
+
+        const gridData2 = [
+            { icon: '@Url.Content("~/Content/Icon/GIF/calendar_16272974.gif")', label: 'Regulatory Updates', link: '@Url.Action("RegulatoryUpdates", "Home")', isTargetBlank: false, isTargetBlank: false, addedDate: '@ViewBag.RegulatoryUpdatesMaxDate'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/alarm_16272965.gif")', label: 'Notifications', link: '@Url.Action("Notifications", "Home")', isTargetBlank: false, addedDate: '@ViewBag.NotificationsMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/certificate_12035119.gif")', label: 'Rewards & Recognitions', link: '@Url.Action("RewardsRecognitions", "Home")', isTargetBlank: false, addedDate: '@ViewBag.RewardsRecognitionsMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/ice-hockey_15574450.gif")', label: 'Achievers', link: '@Url.Action("Achivers", "Home")', isTargetBlank: false, addedDate: '@ViewBag.AchiversMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/medal_13311751.gif")', label: 'Badge Holders', link: '@Url.Action("BadgeHolders", "Home")', isTargetBlank: false, addedDate:'@ViewBag.BadgeHoldersMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/mind_16104274.gif")', label: 'Did You Know?', link: '@Url.Action("DidYouKnow", "Home")', isTargetBlank: false,addedDate: '@ViewBag.DidYouKnowMaxDate' }
+        ];
+
+    const gridData3 = [
+        { icon: '@Url.Content("~/Content/Icon/GIF/sales_16766975.gif")', label: 'Product Sustainability', link: '@Url.Action("ProductSustainability", "Home")', isTargetBlank: false, addedDate:'@ViewBag.ProductSustainabilityMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/fulfillment_15309742.gif")', label: 'Supplier Sustainability', link: '@Url.Action("SupplierSustainability", "Home")', isTargetBlank: false , addedDate:'@ViewBag.ProductSustainabilityMaxDate'},
+            { icon: '@Url.Content("~/Content/Icon/GIF/presentation_15374755.gif")', label: 'Training', link: '@Url.Action("TrainingCalendar", "Home")', isTargetBlank: false, addedDate:'@ViewBag.TranningMaxDate' },
+            @*{ icon: '@Url.Content("~/Content/Icon/GIF/public-relations_17905615.gif")', label: 'Connect with Head-Sustainability & ESG', link: '@Url.Action("WorkInProgress", "Home")' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/customer-support_12134194.gif")', label: 'Helpdesk', link: '@Url.Action("WorkInProgress", "Home")' },*@
+            { icon: '@Url.Content("~/Content/Icon/GIF/agenda_16272979.gif")', label: 'Action Plan', link: '@Url.Action("ActionPlan", "Home")', isTargetBlank: false, addedDate:'@ViewBag.ActionPlanMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/checklist_16272969.gif")', label: 'Survey & Assessments', link: '@Url.Action("SurveyAssessments", "Home")', isTargetBlank: false, addedDate:'@ViewBag.SurveyAssessmentsMaxDate' },
+            { icon: '@Url.Content("~/Content/Icon/GIF/database_12525297.gif")', label: 'e-Resource Library ', link: '@Url.Action("EResource", "Home")', isTargetBlank: false, addedDate: '@ViewBag.EresourcesMaxDate' }
+
+        ];
+
+
+        const gridContainer1 = document.getElementById('dynamicGrid1');
+        const gridContainer2 = document.getElementById('dynamicGrid2');
+        const gridContainer3 = document.getElementById('dynamicGrid3');
+
+
+        bindItems(gridData1, gridContainer1);
+        bindItems(gridData2, gridContainer2);
+        bindItems(gridData3, gridContainer3);
+
+
+        function bindItems(gridData, gridContainer) {
+            const currentDate = new Date();
+
+            gridData.forEach(item => {
+                const linkElement = document.createElement('a');
+                linkElement.href = item.link;
+                if (item.isTargetBlank) {
+                    linkElement.target = '_blank';
+                }
+                linkElement.classList.add('grid-item');
+
+                const iconElement = document.createElement('img');
+                iconElement.src = item.icon;
+
+                const labelElement = document.createElement('p');
+                labelElement.textContent = item.label;
+
+                if (item.addedDate) {
+                    const addedDate = new Date(item.addedDate);
+                    const daysDifference = (currentDate - addedDate) / (1000 * 60 * 60 * 24);
+                    if (daysDifference <= 15) {
+                        const newLabel = document.createElement('span');
+                        newLabel.textContent = 'New';
+                        newLabel.classList.add('new-label');
+                        labelElement.appendChild(newLabel);
+                    }
+                }
+
+                linkElement.appendChild(iconElement);
+                linkElement.appendChild(labelElement);
+
+                gridContainer.appendChild(linkElement);
+            });
+        }
+
+</script>
+</body>
+</html>

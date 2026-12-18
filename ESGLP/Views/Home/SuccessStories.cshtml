@@ -1,0 +1,203 @@
+﻿@{
+    ViewBag.Title = "SuccessStories";
+}
+<style>
+    .fact-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 0px;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .fact-card {
+        background-color: #fefeff87;
+        padding: 0px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        max-width: 100%;
+        margin: 10px;
+    }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .fact-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    .fact-container a {
+        display: block;
+        color: #000000;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 0;
+        border: none;
+        transition: color 0.3s ease, text-decoration 0.3s ease;
+    }
+
+        .fact-container a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+    .fact-card a {
+        padding: 10px;
+    }
+
+    #search-container {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    #search-box {
+        padding: 10px;
+        font-size: 16px;
+        width: 50%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    #search-container {
+        margin-left: 1%;
+        margin-top: 15px;
+    }
+
+
+    #search-box {
+        width: 300px;
+        max-width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        #search-box:focus {
+            border-color: #004080;
+            box-shadow: 0 4px 8px rgba(0, 64, 128, 0.2);
+        }
+
+
+    #pdf-container a span {
+        background-color: red;
+        font-weight: bold;
+    }
+
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+
+<div class="breadcrumb1">
+    <div class="crumb">
+        <a href="@Url.Action("Index", "Home")">
+            <span class="text">Home</span>
+        </a>
+    </div>
+    <div class="crumb">
+        <a href="@Url.Action("Achivers", "Home")">
+            <span class="text">Achivers</span>
+        </a>
+    </div>
+    <div class="crumb current">
+        <span class="text">Success Stories</span>
+    </div>
+</div>
+
+
+<div class="grid" id="dynamicGrid" style="margin-bottom:100px;"></div>
+
+<script>
+    const gridData = [
+        @foreach (var c in ViewBag.Champions)
+        {
+            // Build TextLine2 only if available
+            string line2 = string.IsNullOrEmpty(c.TextLine2)
+                           ? ""
+                           : $"<span style='margin-top:5px;'>{c.TextLine2}</span>";
+
+            <text>
+            {
+                icon: '@Url.Content("~/Content/Icon/GIF/ice-hockey_15574450.gif")',
+                label: "<div style='display:flex;flex-direction:column;'>" +
+                        "<strong style='font-size:14px;color:#055dbb;'>@c.Achiver</strong>" +
+                        "<span style='margin-top:5px;'>@c.TextLine1</span>" +
+                        "@Html.Raw(line2)" +
+                        "</div>",
+                link: '#',
+                startDate: '@c.CreatedOn'
+            },
+            </text>
+        }
+    ];
+
+    const gridContainer = document.getElementById('dynamicGrid');
+    const currentDate = new Date();
+
+    gridData.forEach(item => {
+        const linkElement = document.createElement('a');
+        linkElement.href = item.link;
+        linkElement.classList.add('grid-item');
+
+        const iconElement = document.createElement('img');
+        iconElement.src = item.icon;
+
+        const labelElement = document.createElement('p');
+        labelElement.innerHTML = item.label;
+
+        // Calculate "New" label
+        const startDate = new Date(item.startDate);
+        const timeDifference = currentDate - startDate;
+        const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+        if (daysDifference >= 0 && daysDifference <= 15) {
+            const newLabelElement = document.createElement('span');
+            newLabelElement.textContent = 'New';
+            newLabelElement.classList.add('new-label');
+            labelElement.appendChild(newLabelElement);
+        }
+
+        linkElement.appendChild(iconElement);
+        linkElement.appendChild(labelElement);
+        gridContainer.appendChild(linkElement);
+    });
+</script>
+
+
+

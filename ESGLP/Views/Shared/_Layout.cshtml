@@ -1,0 +1,606 @@
+﻿@using ESGLP.Models;
+@using System.Configuration;
+@{
+    ViewBag.Title = "Home";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+@{
+    var controller = Request.RequestContext.RouteData.Values["controller"]?.ToString();
+    var action = Request.RequestContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/customstyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+
+
+    <link href="~/Content/ITHelpdesk.css" rel="stylesheet" />
+    <link href="~/Content/toastr.css" rel="stylesheet" />
+
+
+
+
+
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <!-- DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.10.2/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css" />
+
+
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <style>
+        .corner-icon {
+            position: fixed;
+            font-size: 22px;
+            /* color: #ffffff;
+                    background: #055dbb;*/
+            color: #055dbb !important;
+            background: linear-gradient(45deg, #fbfbfb, #cbdef3);
+            padding: 20px 20px;
+            border-radius: 70px;
+            box-shadow: 0 6px 12px rgb(0 0 0 / 60%);
+            animation: bounce 5s infinite;
+        }
+
+        .corner-icon-left {
+            position: fixed;
+            font-size: 22px;
+            /* color: #ffffff;
+                    background: #055dbb;*/
+            color: #055dbb !important;
+            background: linear-gradient(45deg, #fbfbfb, #cbdef3);
+            padding: 10px 20px;
+            border-radius: 70px;
+            box-shadow: 0 6px 12px rgb(0 0 0 / 60%);
+            animation: bounce 5s infinite;
+        }
+
+
+        @@keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .icon-3d {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .icon-3d:hover {
+                transform: scale(1.1) rotate(10deg);
+                box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Style for icons */
+        .grid-item img {
+            width: 70px; /* Adjust icon size */
+            height: 70px;
+            margin-bottom: 5px;
+            transition: transform 0.3s;
+        }
+
+        /* Hover effect for icons */
+        .grid-item:hover img {
+            transform: rotate(10deg);
+        }
+
+        .icon {
+            font-size: 16px;
+        }
+
+        .text {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .project-title {
+            margin: 0;
+            color: #055dbb !important;
+            /*background: linear-gradient(45deg, #fbfbfb, #ebf2f9);
+                    border-radius: 5px 35px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);*/
+            padding: 13px 60px;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        body {
+            position: relative;
+            /*background-image: url('/ESGLP/images/image3.png');*/
+            /*          background-image: url('/images/image3.png');
+        */ background-size: cover;
+            background-position: bottom;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            margin: 0;
+            background-attachment: fixed;
+        }
+
+        /*body::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(255, 255, 255, 0.4);*/ /* Adjust the opacity value for transparency */
+        /*z-index: -1;*/ /* Ensures the overlay is behind the content */
+        /*}*/
+        .center-icon-container {
+            position: absolute;
+            bottom: 10%;
+            bottom: 2%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+        }
+
+        /* --- Positioning --- */
+        .fab-container {
+            position: fixed;
+            right: 24px;
+            bottom: 50px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        }
+
+        /* --- Main FAB --- */
+        .fab {
+            width: 56px;
+            height: 56px;
+            border: 0;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Icon inside FAB */
+        .fab-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* --- Menu container --- */
+        .fab-menu {
+            display: grid;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity .18s ease, transform .18s ease;
+        }
+
+            /* Visible state toggled by JS */
+            .fab-menu.open {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+        /* --- Action items --- */
+        .fab-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            background: linear-gradient(45deg, #fbfbfb, #cbdef3) !important;
+            color: #1a2b4c;
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 12px 8px 8px;
+            box-shadow: 0 8px 18px rgba(0,0,0,.12);
+            text-decoration: none;
+            cursor: pointer;
+            min-height: 40px;
+            transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+        }
+
+        .fab-container button:focus {
+            outline: none;
+            background: transparent;
+        }
+
+        .fab-container button {
+            outline: none;
+            background: transparent;
+        }
+
+        .fab-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(0,0,0,.14);
+        }
+
+        .fab-item:active {
+            transform: translateY(0);
+        }
+
+        .fab-item:focus-visible {
+            outline: 3px solid #b9d2ff;
+        }
+
+        /* Icon pill */
+        .fab-item-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f0f5ff;
+            color: #3f7bff;
+            font-size: 16px;
+        }
+
+        /* Label */
+        .fab-item-label {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: .2px;
+        }
+
+        /* Optional: hide labels on very small screens */
+        @@media (max-width: 420px) {
+            .fab-item {
+                padding: 8px;
+            }
+
+            .fab-item-label {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    @*<div class="loader"></div>*@
+    @if ((ViewContext.RouteData.Values["action"].ToString() == "Index"))
+    {
+        <a href="@Url.Action("HeadSustainability", "Home")" title="Connect with Head-Sustainability & ESG">
+            <div class="corner-icon-left icon-left">
+                @*<i class="fas fa-user-tie"></i>*@
+                <img class="ico-img" src="~/Content/Icon/PNG/mentor_16678425.png">
+                <lable class="corner-icon-lable">e-Connect</lable>
+            </div>
+        </a>
+    }
+    @* Centered Icon for Admin Role *@
+    @if (_userInfo != null && _userInfo.IsAdmin &&
+         !(controller == "Home" &&
+           (action == "KPIManufacturing" ||
+            action == "KPIOMSBusiness" ||
+            action == "KPIProjects" ||
+            action == "KPISEForge" ||
+            action == "DidYouKnow" ||
+            action == "WorkShopVideo" ||
+            action == "TrainingVideo" ||
+             action == "BU" ||
+            action == "Facts") ||
+              (controller == "Admin" && action == "UploadVideo" || action == "UploadDocument" || action == "Uploadfact")))
+    {
+        <div class="center-icon-container">
+            <a href="@ConfigurationManager.AppSettings["MailerTemplateUrl"]@_userInfo.DomainID" title="Mailer Template" target="_blank">
+                <div class="corner-icon icon-right mailer-template">
+                    <img class="ico-img" src="~/Content/Icon/GIF/Mailer template.gif" alt="Mailer Template Icon">
+                </div>
+            </a>
+        </div>
+    }
+
+    @if (!(controller == "Home" &&
+         (action == "KPIManufacturing" ||
+          action == "KPIOMSBusiness" ||
+          action == "KPIProjects" ||
+          action == "KPISEForge" ||
+          action == "DidYouKnow" ||
+          action == "WorkShopVideo" ||
+          action == "TrainingVideo" ||
+          action == "Facts") ||
+        (controller == "Admin" && action == "UploadVideo" || action == "UploadDocument")))
+    {
+        <div>
+            @*<a href="@ConfigurationManager.AppSettings["ESGHelpDeskUrl"]@_userInfo.DomainID" title="ESG Helpdesk" target="_blank">
+                    <div class="corner-icon icon-right">
+                        <img class="ico-img" src="~/Content/Icon/PNG/helpdesk_15370738.png" alt="Helpdesk Icon">
+                    </div>
+                </a>*@
+
+            <!-- Floating Helpdesk Launcher -->
+            <div class="fab-container" aria-label="Helpdesk launcher">
+
+                <div id="fabMenu" class="fab-menu" role="menu" aria-hidden="true">
+                    <a id="helpdeskAction"
+                       class="fab-item"
+                       role="menuitem"
+                       title="Chatbot"
+                       href="@ConfigurationManager.AppSettings["ESGHelpDeskUrl"]@_userInfo.DomainID"
+                       target="_blank">
+                        <span class="fab-item-icon"><i class="fa fa-phone"></i></span>
+                        <span class="fab-item-label">Heldesk</span>
+                    </a>
+
+                    <a id="chatbotAction"
+                       class="fab-item"
+                       role="menuitem"
+                       title="Chatbot"
+                       href="@ConfigurationManager.AppSettings["ChatBotUrl"]@_userInfo.DomainID"
+                       target="_blank">
+                        <span class="fab-item-icon"><i class="fa fa-comment"></i></span>
+                        <span class="fab-item-label">Chatbot</span>
+                    </a>
+                </div>
+
+
+                <button id="fabMain"
+                        class="fab"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-controls="fabMenu"
+                        title="Helpdesk">
+                    <div class="corner-icon icon-right">
+                        <!-- Replace with your icon -->
+                        <img class="ico-img" src="~/Content/Icon/PNG/helpdesk_15370738.png" alt="Helpdesk Icon">
+                    </div>
+
+                </button>
+
+
+                <!-- The two expanded actions -->
+
+            </div>
+
+
+        </div>
+
+
+    }
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Home")" style=" color: #fff; background: #055dbb; padding: 15px;  background-image: linear-gradient(to right bottom, #003b72, #005688, #007194, #008b96, #0aa391);">
+                <img src="~/Images/Suzlon Logo-white.png" alt="Logo" class="d-inline-block align-top" style="height: 45px;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <span class="navbar-text mx-auto text-center" style="color: white;">
+                    <label class="project-title">Sustainability & ESG</label>
+                </span>
+            </div>
+            <div class="d-flex align-items-center ms-auto">
+                <a class="nav-link p-0 me-3" href="@Url.Action("Index", "Home")" title="Home">
+                    <img class="ico-img" src="~/Content/Icon/GIF/work-home_17675733.gif" alt="Home" style="width: 40px; height: 40px;">
+                </a>
+                @if (_userInfo != null && _userInfo.IsAdmin)
+                {
+                    <a class="nav-link p-0" href="@Url.Action("Index", "Admin", new { isDiffUser = true })" title="Admin">
+                        <img class="ico-img" src="~/Content/Icon/GIF/Admin ESGS.gif" alt="Admin" style="width: 40px; height: 40px;">
+                    </a>
+                }
+                <a class="nav-link p-0" href="@Url.Action("Index", "Login", new { isDiffUser = true })" title="Log Out @_userInfo.Name">
+                    <img class="ico-img" src="~/Content/Icon/GIF/logout_17905745.gif" alt="Log Out" style="width: 40px; height: 40px;">
+                </a>
+
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="row" id="body-row" style="margin-top:3px;">
+
+        <!-- Sidebar -->
+        <!--<div id="sidebar-container" class="sidebar-expanded d-none d-md-block d-lg-block d-xl-block col-2">
+            <ul class="list-group sticky-top sticky-offset">-->
+        <!-- Menu with submenu -->
+        <!--<div id="sidebar-container" class="sidebar-expanded col-12 col-md-3 col-lg-2">
+            <ul class="list-group sticky-top sticky-offset">
+                <li>
+                    <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "active" : "")">
+                        <i class="fa fa-home fa-fw mr-3"></i> Home
+                    </a>
+                </li>-->
+        @*<li>
+                <a href="@Url.Action("Training", "Home")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "active" : "")">
+                    <i class="fa fa-chalkboard-teacher fa-fw mr-3"></i> Training
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Workspace", "Home")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "active" : "")">
+                    <i class="fa fa-briefcase fa-fw mr-3"></i> Workspace
+                </a>
+            </li>*@
+
+        <!--<li>
+            <a href="@Url.Action("Index", "Login",new { isDiffUser = true })"
+               class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fa fa-sign-out-alt fa-fw mr-3"></i> Logout
+            </a>
+        </li>-->
+        <!-- Other sidebar items -->
+        <!--</ul>
+        </div>-->
+
+        <div class="col" style="margin-right: 15px; margin-top: 10px; background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <div class="loader-container" id="loaderContainer" style="display:none">
+                <div class="loader">
+
+                </div>
+            </div>
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Bootstrap modal popup -->
+    <div class="modal fade" id="ConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="ConfirmationModalLabel">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content bg-light text-dark">
+                <div class="modal-header alert alert-danger">
+                    <h4 class="modal-title" id="ConfirmationModalLabel">Confirmation</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="show-message"></p>
+                    <input type="hidden" id="DocId" />
+                    <input type="hidden" id="FileName" />
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success btn-confirm" onclick="DeleteConfirm();">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="PDFViewerModal" tabindex="-1" role="dialog" aria-labelledby="PDFViewerModalLabel">
+        <div class="modal-dialog modal-full" role="document">
+            <div class="modal-content bg-light text-dark">
+                <div class="modal-header alert alert-info">
+                    <h4 class="modal-title" id="PDFViewerModalLabel">PDF Viewer</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @*<iframe name="FileViewer" id="FileViewer"></iframe>*@
+                    <embed name="FileViewer" id="FileViewer" type="application/pdf" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End of the boostrap modal popup -->
+
+
+    <script type="text/javascript">
+        /* $(window).load(function () {*/
+        //$(window).on('load', function () {
+        //    $(".loader").fadeOut("slow");
+        //});
+
+        $("#show-sidebar").click(function () {
+            if ($("#sidebar-container").hasClass("d-none")) {
+                $("#sidebar-container").removeClass("d-none");
+            }
+            else {
+                $("#sidebar-container").addClass("d-none");
+            }
+            if ($("#show-sidebar i").hasClass("fa-bars")) {
+                $("#show-sidebar i").removeClass("fa-bars").addClass("fa-times");
+            } else {
+                $("#show-sidebar i").removeClass("fa-times").addClass("fa-bars");
+            }
+        });
+
+        //added hide sidebar on load page
+        //if ($("#sidebar-container").hasClass("d-md-block")) {
+        //    $("#sidebar-container").removeClass("d-md-block");
+        //}
+        //else {
+        //    $("#sidebar-container").addClass("d-md-block");
+        //}
+        //if ($("#sidebar-container").hasClass("d-lg-block")) {
+        //    $("#sidebar-container").removeClass("d-lg-block");
+        //}
+        //else {
+        //    $("#sidebar-container").addClass("d-lg-block");
+        //}
+        //if ($("#sidebar-container").hasClass("d-xl-block")) {
+        //    $("#sidebar-container").removeClass("d-xl-block");
+        //}
+        //else {
+        //    $("#sidebar-container").addClass("d-xl-block");
+        //}
+
+        function hideLoader() {
+            $("#loaderContainer").hide();
+        }
+
+        function showLoader() {
+            ////
+            $("#loaderContainer").show();
+        }
+    </script>
+    <script>
+        (function () {
+            const fabMain = document.getElementById('fabMain');
+            const fabMenu = document.getElementById('fabMenu');
+            const chatbotAction = document.getElementById('chatbotAction');
+
+            function openMenu() {
+                fabMenu.classList.add('open');
+                fabMain.setAttribute('aria-expanded', 'true');
+                fabMenu.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeMenu() {
+                fabMenu.classList.remove('open');
+                fabMain.setAttribute('aria-expanded', 'false');
+                fabMenu.setAttribute('aria-hidden', 'true');
+            }
+
+            function toggleMenu() {
+                const isOpen = fabMenu.classList.contains('open');
+                isOpen ? closeMenu() : openMenu();
+            }
+
+            // Toggle on main button click
+            fabMain.addEventListener('click', toggleMenu);
+
+            // Close on outside click
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.fab-container')) closeMenu();
+            });
+
+            // Close on Esc
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeMenu();
+            });
+
+            // Hook up chatbot action (open your chat widget)
+            chatbotAction.addEventListener('click', () => {
+                // Example: window.$chatbot?.open();
+                // or show your chat panel:
+                // document.querySelector('#chat-panel').classList.add('visible');
+                closeMenu();
+            });
+        })();
+    </script>
+</body>
+</html>

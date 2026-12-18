@@ -1,0 +1,232 @@
+﻿@model ESGLP.Models.TrainingAttendanceDetail
+@{
+    ViewBag.Title = "Response Submitted";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Achievement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    @*<link href="https://fonts.googleapis.com/css2?family=Monda:wght@400;700&display=swap" rel="stylesheet">*@
+    <link href="https://fonts.googleapis.com/css2?family=Monda:wght@300;400;500;700&family=Monda:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+                :root {
+                    --primary-color: #00827f;
+                    --heading-color: #2c3e50;
+                    --text-color: #5d6d7e;
+                    --background-color: #f8f9fa;
+                    --border-color: #e0e0e0;
+                }
+
+                body {
+                    font-family: 'Monda',sans-serif;
+                    background-color: var(--background-color);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                    margin: 0;
+                    /*padding: 40px;*/
+                    padding: 0px;
+                    box-sizing: border-box;
+                    color: var(--text-color);
+                }
+
+                .certificate-container {
+                    width: 1100px;
+                    max-width: 100%;
+                    background: #F6F2E8;
+                    /*background-image: url('../../images/testing-back1.png');*/
+                    background-image: url('../../images/certficatebackgroundimage.png');
+                    /*background-image: url('/ESGS//images/ESGSTranningCertificatedesign.png');*/
+                    background-size: 100% 100%;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+                    border-radius: 8px;
+                    border: 1px solid var(--border-color);
+                }
+
+                .certificate {
+                    /*padding: 80px 100px;*/
+                    position: relative;
+                    background-color: transparent;
+                    text-align: center;
+                }
+
+                .certificate-header {
+                    margin-bottom: 50px;
+                }
+
+                .logo {
+                    margin-top: 96px;
+                    max-width: 413px;
+                    height: 61px;
+                    margin-bottom: 53px;
+                }
+
+                h1 {
+                    font-family: 'Monda';
+                    font-size: 42px;
+                    color: #007078;
+                    font-weight: 400;
+                    margin: 0;
+                    letter-spacing: 1px;
+                }
+
+                .certificate-body {
+                    /* margin: 60px 0;*/
+                }
+
+                .subtitle {
+                    margin-top: -33px;
+                    font-family: 'Monda';
+                    color: #007078;
+                    font-size: 20px;
+                    font-weight: 300;
+                }
+
+                .issued-date {
+                    font-family: 'Monda';
+                    color: #007078;
+                    font-size: 20px;
+                    *margin: 0 0 16px 0;
+                }
+
+                .recipient-name {
+                    font-family: 'Monda';
+                    font-size: 47px;
+                    color: #007078;
+                    margin: 10px 0;
+                    font-weight: 700;
+                }
+
+                .course-description {
+                    font-family: 'Monda';
+                    color: #007078;
+                    font-size: 20px;
+                    font-weight: 300;
+                    margin-top: 30px;
+                }
+
+                .course-name {
+                    font-family: 'Monda';
+                    font-size: 26px;
+                    color: #007078;
+                    margin: 10px 0 35px 0;
+                    font-weight: bold;
+                }
+
+                .completion-date {
+                    font-family: 'Monda';
+                    color: #007078;
+                    font-size: 20px;
+                }
+
+                .certificate-footer {
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: flex-end;
+                    /*margin-top: 100px;*/
+                    padding: 0 50px;
+                }
+
+                .signature {
+                    text-align: center;
+                    width: 300px;
+                }
+
+                .signature-line {
+                    font-family: 'Monda';
+                    color: #007078;
+                    border-bottom: 1px solid #b0bec5;
+                    padding-bottom: 8px;
+                    font-size: 25px;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                }
+
+                .signature-title {
+                    font-family: 'Monda';
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #007078;
+                    letter-spacing: 1.5px;
+                }
+
+                .course-description strong {
+                    font-weight: bold;
+                }
+
+                .download-button {
+                    margin-top: 30px;
+                    padding: 15px 30px;
+                    font-size: 16px;
+                    font-weight: 500;
+                    color: white;
+                    background-color: var(--primary-color);
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease;
+                }
+
+                    .download-button:hover {
+                        background-color: #006a67;
+                    }
+    </style>
+</head>
+<body>
+    <page style="background-image: url('/ESGS//images/ESGSTranningCertificatedesign.png'); background-repeat: no-repeat; height: 100% !important;" size="landscape" id="pagebody">
+
+        <div class="certificate-container" id="certificate">
+            <div class="certificate">
+                <header class="certificate-header">
+                    @*<img src="../../images/suzlon logo-color.png" class="logo" alt="Suzlon Logo" />*@
+                    <img src="~/Images/Suzlon Logo (1).png" class="logo" alt="Suzlon Logo" />
+
+                    <h1>Certificate</h1>
+                </header>
+                <main class="certificate-body">
+                    <p class="subtitle">awarded to</p>
+                    <h2 class="recipient-name" id="employeeName">@Model.EmployeeName</h2>
+                    <p class="course-description">for successful completion of <strong>@Model.TrainingName</strong></p>
+                    @*<h3 class="course-name" id="trainingName">@Model.TrainingName</h3>*@
+                    <p class="completion-date" id="trainingDate">
+                        Completion of training : <strong>@Model.TrainingDate</strong>
+                    </p>
+                    <p class="issued-date" id="issuedDate">
+                        Issued Date: <strong>@Model.TrainingDate</strong>
+                    </p>
+                </main>
+                <footer class="certificate-footer">
+
+
+                    <div class="signature">
+
+
+                        <div class="signature-line">Nishtha Gupta</div>
+                        <p class="signature-title">Head-Sustainability & ESG, Suzlon Group</p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </page>
+
+        <script>
+        // These values are rendered by Razor, but needed in JS for file naming
+        var employeeName = "@Model.EmployeeName";
+        var trainingName = "@Model.TrainingName";
+        var trainingDate = "@Model.TrainingDate";              
+        </script>
+</body>
+</html>

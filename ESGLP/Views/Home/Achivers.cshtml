@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "Achivers";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    .new-label {
+        background-color: red;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 5px;
+        margin-left: 10px;
+        display: inline-block;
+        animation: lightingEffect 1s infinite;
+    }
+
+    @@keyframes lightingEffect {
+        0% {
+            background-color: red;
+            color: white;
+        }
+
+        50% {
+            background-color: white;
+            color: red;
+        }
+
+        100% {
+            background-color: red;
+            color: white;
+        }
+    }
+</style>
+
+<body>
+
+
+    <div class="breadcrumb1">
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">    <span class="text">  Home </span></a>
+        </div>
+
+        <div class="crumb current">
+            <span class="text">Achivers</span>
+        </div>
+    </div>
+
+
+    <div class="grid" id="dynamicGrid"></div>
+   
+    <script>
+       const gridData = [
+    { icon: '@Url.Content("~/Content/Icon/GIF/winner_17503318.gif")', label: 'Sustainability Warriors', link: '@Url.Action("SustainabilityWarriors", "Home")',startDate: '@ViewBag.AchiversMaxDate4' }, // Icon for warriors/protectors
+    { icon: '@Url.Content("~/Content/Icon/GIF/medal_13311751.gif")', label: 'Sustainability Champions', link: '@Url.Action("SustainabilityChampions", "Home")',startDate: '@ViewBag.AchiversMaxDate2' }, // Icon for achievements and champions
+    { icon: '@Url.Content("~/Content/Icon/GIF/goal_16104289.gif")', label: 'Success Stories', link: '@Url.Action("SuccessStories", "Home")',startDate: '@ViewBag.AchiversMaxDate3' }, // Icon for success and recognition
+    { icon: '@Url.Content("~/Content/Icon/GIF/winners_14164996.gif")', label: 'Sustainability Excellence Awards', link: '@Url.Action("SustainabilityExcellenceAward", "Home")',startDate: '@ViewBag.AchiversMaxDate4' } // Icon for success and recognition
+];
+
+
+
+        const gridContainer = document.getElementById('dynamicGrid');
+        const currentDate = new Date();
+
+        gridData.forEach(item => {
+            const linkElement = document.createElement('a');
+            linkElement.href = item.link;
+            linkElement.classList.add('grid-item');
+
+            const iconElement = document.createElement('img');
+            iconElement.src = item.icon;
+
+            const labelElement = document.createElement('p');
+            labelElement.textContent = item.label;
+            debugger;
+            // Calculate if the "New" label should be displayed
+            const startDate = new Date(item.startDate);
+            const timeDifference = currentDate - startDate;
+            const daysDifference = timeDifference / (1000 * 60 * 60 * 24);
+
+            // Add "New" label if within 15 days
+            if (daysDifference >= 0 && daysDifference <= 15) {
+                const newLabelElement = document.createElement('span');
+                newLabelElement.textContent = 'New';
+                newLabelElement.classList.add('new-label');
+                labelElement.appendChild(newLabelElement);
+            }
+
+            linkElement.appendChild(iconElement);
+            linkElement.appendChild(labelElement);
+            gridContainer.appendChild(linkElement);
+        });
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <!--<div class="header">
+        <div></div>-->
+    <!-- Empty div for spacing -->
+    <!--<div class="header-title">
+            <a href="@Url.Action("Index", "Home")"> Home </a> >>
+            <a href="@Url.Action("BU", "Home")"> Business Units </a>  >>
+            Manufacturing
+
+        </div>
+        <a href="@Url.Action("BU", "Home")" class="back-button" style="color:#fff">Back</a>
+    </div>-->
+
+    <div class="breadcrumb1">
+
+        <div class="crumb">
+            <a href="@Url.Action("Index", "Home")">  <span class="text">  Home </span>  </a>
+
+        </div>
+
+
+        <div class="crumb">
+            <a href="@Url.Action("BU", "Home")"> <span class="text">  Business Units </span> </a>
+
+        </div>
+
+        <div class="crumb">
+            <a href="@Url.Action("OMSBusiness", "Home")"> <span class="text">  OMS Business </span> </a>
+
+        </div>
+
+        <div class="crumb current">
+            <span class="text">SPOC-Sustainability Site Level  </span>
+        </div>
+    </div>
+
+    <div style="margin-top:15px;background:#d4d4d47d;padding:10px;border-radius:10px;" >
+        <table id="idMyInstance" class="table table-striped table-bordered display">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>State</th>
+                    <th>Location</th>
+                    <th>Details</th>
+                    <th>Corp HSE BU Head</th>
+                    <th>Corp HSE BU Head Email</th>
+                    <th>State Head</th>
+                    <th>State Head Email</th>
+                    <th>State HSE Head</th>
+                    <th>State HSE Head Email</th>
+                    <th>State Admin</th>
+                    <th>State Admin Email</th>
+                    <th>State HR</th>
+                    <th>State HR Email</th>
+                    <th>Area OMS HRS PO</th>
+                    <th>Area OMS HRS PO Email</th>
+                    <th>Project OMS Site Manager</th>
+                    <th>Project OMS Site Manager Email</th>
+                    <th>Area HSE Site PO</th>
+                    <th>Area HSE Site PO Email</th>
+                    <th>Area Admin Site Admin PO</th>
+                    <th>Area Admin Site Admin PO Email</th>
+                    <th>Site Stores PO</th>
+                    <th>Site Stores PO Email</th>
+                </tr>
+            </thead>
+            @if (ViewBag.OMSData != null)
+            {
+                foreach (var item in ViewBag.OMSData)
+                {
+                    <tr>
+                        <td>@item.SrNo</td>
+                        <td>@item.State</td>
+                        <td>@item.Location</td>
+                        <td>@item.Details</td>
+                        <td>@item.CorpHSEBUHead</td>
+                        <td>@item.CorpHSEBUHeadEmail</td>
+                        <td>@item.StateHead</td>
+                        <td>@item.StateHeadEmail</td>
+                        <td>@item.StateHSEHead</td>
+                        <td>@item.StateHSEHeadEmail</td>
+                        <td>@item.StateAdmin</td>
+                        <td>@item.StateAdminEmail</td>
+                        <td>@item.StateHR</td>
+                        <td>@item.StateHREmail</td>
+                        <td>@item.AreaOMSHRSPOC</td>
+                        <td>@item.AreaOMSHRSPOCEmail</td>
+                        <td>@item.ProjectOMSSiteManager</td>
+                        <td>@item.ProjectOMSSiteManagerEmail</td>
+                        <td>@item.AreaHSERSSiteHSERPOC</td>
+                        <td>@item.AreaHSERSSiteHSERPOCEmail</td>
+                        <td>@item.AreaAdminSiteAdminSPOC</td>
+                        <td>@item.AreaAdminSiteAdminSPOCEmail</td>
+                        <td>@item.SiteStoresSPOC</td>
+                        <td>@item.SiteStoresSPOCEmail</td>
+                    </tr>
+                }
+            }
+            <tbody>
+            </tbody>
+        </table>
+
+    </div>
+    <script>
+        $('#idMyInstance').DataTable({
+            autoFill: true,
+            paging: true,
+            search: true,
+            pageLength: 10,
+            responsive: true,
+            "order": [[0, "asc"]]
+        });
+    </script>
+</body>
+</html>
+
+
